@@ -1,0 +1,8 @@
+---
+source: crates/document/tests/conversions.rs
+description: "# Notes\n\nCafé {braces} \\ *slash*\n"
+---
+{\rtf1\ansi\deff0{\fonttbl{\f0\fswiss Helvetica;}{\f1\fmodern Courier New;}}
+\pard\sa180\fs48 \b {Notes}\b0\par
+\pard\sa180\fs22 {Caf\u233? \{braces\} \\ }{\i slash}\par
+}

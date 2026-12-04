@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/text_formats.rs
+description: "%!PS\nfrobnicate\n"
+---
+error: cannot read the ps input

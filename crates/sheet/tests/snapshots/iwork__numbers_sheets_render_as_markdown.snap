@@ -1,0 +1,17 @@
+---
+source: crates/sheet/tests/iwork.rs
+assertion_line: 18
+expression: "convert(include_bytes!(\"fixtures/sample.numbers\"), Format::Numbers,\nFormat::Markdown)"
+---
+## Budget
+
+| item | count | price | paid | due |
+| --- | --- | --- | --- | --- |
+| tea | 12 | 3.5 | true | 45360 |
+| pipe \| cell | -4 | 0.125 | false | 36892.520833333336 |
+
+## Notes
+
+| hello |  |
+| --- | --- |
+|  | 42 |

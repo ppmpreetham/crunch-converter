@@ -1,0 +1,65 @@
+---
+source: crates/document/tests/word_processors.rs
+expression: "markdown(include_bytes!(\"fixtures/table.lwp\"), Format::Lwp)"
+---
+Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test
+
+that was 5 lines of ‘’Test’’
+
+now a 4x4 table:
+
+lists:
+
+one
+
+two
+
+three
+
+right adjusted text:
+
+Test Test Test Test Test Test Test Test
+
+bold cursive underlined subscript superscript red
+
+bold cursive underlined subscript superscript red
+
+Columns
+
+1A
+
+1B
+
+1C
+
+1D
+
+2A
+
+2B
+
+2C
+
+2D
+
+3A
+
+3B
+
+3C
+
+3D
+
+4C
+
+4B
+
+4A
+
+4D
+
+Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test
+
+Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test
+
+Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test Test

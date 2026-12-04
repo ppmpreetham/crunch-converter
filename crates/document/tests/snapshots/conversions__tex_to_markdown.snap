@@ -1,0 +1,9 @@
+---
+source: crates/document/tests/conversions.rs
+description: "\\documentclass{article}\n\\begin{document}\n\\section{Intro}\nHello \\textbf{world} % comment\nand 50\\% more.\n\\begin{itemize}\n\\item one\n\\end{itemize}\n\\end{document}\n"
+---
+## Intro
+
+Hello world  and 50% more.
+
+- one

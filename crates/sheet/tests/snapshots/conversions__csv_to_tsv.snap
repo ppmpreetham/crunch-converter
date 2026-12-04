@@ -1,0 +1,6 @@
+---
+source: crates/sheet/tests/conversions.rs
+description: "a,\"b, quoted\"\n1,2\n"
+---
+a	b, quoted
+1	2

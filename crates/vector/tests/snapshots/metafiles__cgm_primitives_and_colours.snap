@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/metafiles.rs
+expression: "svg(&input, Format::Cgm)"
+---
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 500" width="1000" height="500"><path d="M100 400L400 400L400 200L100 200Z" fill="#ff0000" fill-rule="evenodd"/><path d="M0 500L500 250L1000 500" fill="none" stroke="#0000ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M800 250C800 194.772 755.228 150 700 150C644.772 150 600 194.772 600 250C600 305.228 644.772 350 700 350C755.228 350 800 305.228 800 250Z" fill="none" stroke="#000000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M500 100C523.607 68.524 560.655 50 600 50C639.345 50 676.393 68.524 700 100" fill="none" stroke="#0000ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text transform="matrix(1 0 0 1 100 50)" font-size="40" fill="#000000" xml:space="preserve">CGM</text></svg>

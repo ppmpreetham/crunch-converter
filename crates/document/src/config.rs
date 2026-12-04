@@ -1,0 +1,11 @@
+pub const DEFAULT_TITLE: &str = "Document";
+pub const HEADING_POINTS: [u8; 6] = [24, 20, 16, 14, 12, 11];
+pub const BODY_POINTS: u8 = 11;
+pub const CODE_POINTS: u8 = 9;
+pub const BULLET: &str = "\u{2022} ";
+pub const MONO_FONT: &str = "Courier New";
+pub const MIMETYPE: &str = "mimetype";
+pub const MAX_PARTS: usize = 10_000;
+pub const SKIPPED_HTML_TAGS: [&str; 4] = ["head", "script", "style", "nav"];
+pub const MAX_EBOOK_BYTES: usize = 256 << 20;
+pub const MAX_EBOOK_DEPTH: usize = 64;

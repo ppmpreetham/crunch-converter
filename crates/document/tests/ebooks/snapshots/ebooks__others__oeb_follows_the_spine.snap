@@ -1,0 +1,9 @@
+---
+source: crates/document/tests/ebooks/others.rs
+expression: "markdown(&open_ebook(), Format::Oeb)"
+---
+## Open eBook
+
+First in spine.
+
+Second in spine.

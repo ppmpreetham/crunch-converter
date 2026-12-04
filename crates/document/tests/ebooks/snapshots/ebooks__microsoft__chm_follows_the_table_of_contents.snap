@@ -1,0 +1,11 @@
+---
+source: crates/document/tests/ebooks/microsoft.rs
+expression: "markdown(&chm(), Format::Chm)"
+---
+# Compressed
+
+Decoded by the **LZX** verbatim path.
+
+# Stored
+
+Read from the uncompressed section.

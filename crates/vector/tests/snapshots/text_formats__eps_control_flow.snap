@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/text_formats.rs
+description: "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 100 100\n0 1 3 { /i exch def newpath i 20 mul 10 moveto 10 0 rlineto 0 10 rlineto closepath fill } for\n2 { 0 0 1 0 setcmykcolor } repeat\n/count 0 def\n{ count 2 ge { exit } if /count count 1 add def 10 count 30 mul moveto 50 0 rlineto stroke } loop\n1 2 lt { 0 50 moveto 10 10 50 10 20 90 curveto stroke } { } ifelse\n"
+---
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" width="100" height="100"><path d="M0 90L10 90L10 80Z" fill="#000000"/><path d="M20 90L30 90L30 80Z" fill="#000000"/><path d="M40 90L50 90L50 80Z" fill="#000000"/><path d="M60 90L70 90L70 80Z" fill="#000000"/><path d="M10 70L60 70" fill="none" stroke="#ffff00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 40L60 40" fill="none" stroke="#ffff00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 50C10 90 50 90 20 10" fill="none" stroke="#ffff00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/></svg>

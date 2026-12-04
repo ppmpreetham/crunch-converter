@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/metafiles.rs
+expression: "svg(b\"BEGMF 'x'; ENDMF;\", Format::Cgm)"
+---
+error: cannot read the cgm input

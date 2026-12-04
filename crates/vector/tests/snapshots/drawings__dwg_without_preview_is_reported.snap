@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/drawings.rs
+expression: "svg(&input, Format::Dwg)"
+---
+error: cannot read the dwg input

@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/text_formats.rs
+description: "%!PS\n%%BoundingBox: 0 0 50 50\n/box 3 dict def\nbox begin /size 20 def end\n{ undefinedname } stopped { box /size get } { 0 } ifelse\n/side exch def\nnewpath 5 5 moveto side 0 rlineto 0 side rlineto closepath eofill\n"
+---
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 50 50" width="50" height="50"><path d="M5 45L25 45L25 25Z" fill="#000000" fill-rule="evenodd"/></svg>

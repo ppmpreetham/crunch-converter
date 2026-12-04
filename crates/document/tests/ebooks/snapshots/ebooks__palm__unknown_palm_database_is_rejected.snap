@@ -1,0 +1,5 @@
+---
+source: crates/document/tests/ebooks/palm.rs
+expression: "markdown(&palm_database(b\"DataPlkr\", &[vec![0; 16]]), Format::Pdb)"
+---
+error: cannot read the pdb input: unsupported Palm database type DataPlkr

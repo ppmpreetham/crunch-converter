@@ -1,0 +1,10 @@
+---
+source: crates/sheet/tests/conversions.rs
+description: "name,price\ntea,3.5\npipe | cell,10\n"
+---
+## Sheet1
+
+| name | price |
+| --- | --- |
+| tea | 3.5 |
+| pipe \| cell | 10 |

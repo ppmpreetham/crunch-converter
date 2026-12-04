@@ -1,0 +1,7 @@
+---
+source: crates/sheet/tests/conversions.rs
+description: "[{\"id\": 1, \"tag\": \"x\"}, {\"id\": 2, \"note\": true}]\n"
+---
+id,tag,note
+1,x,
+2,,true

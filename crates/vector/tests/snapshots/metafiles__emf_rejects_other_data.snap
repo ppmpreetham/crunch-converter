@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/metafiles.rs
+expression: "svg(b\"not a metafile at all, just text\", Format::Emf)"
+---
+error: cannot read the emf input

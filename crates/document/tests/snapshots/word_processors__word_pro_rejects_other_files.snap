@@ -1,0 +1,5 @@
+---
+source: crates/document/tests/word_processors.rs
+expression: "markdown(b\"not a word pro file\", Format::Lwp)"
+---
+error: cannot read the lwp input

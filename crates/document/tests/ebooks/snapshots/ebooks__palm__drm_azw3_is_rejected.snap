@@ -1,0 +1,5 @@
+---
+source: crates/document/tests/ebooks/palm.rs
+expression: "markdown(&kindle(2), Format::Azw3)"
+---
+error: cannot read the azw3 input: this Kindle book is DRM protected

@@ -1,0 +1,12 @@
+---
+source: crates/document/tests/conversions.rs
+description: "# Guide\n\nRun `make` first.\n\n    cargo build\n"
+---
+Guide
+=====
+
+Run ``make`` first.
+
+::
+
+    cargo build

@@ -1,0 +1,7 @@
+---
+source: crates/document/tests/conversions.rs
+description: "# Book\n\nA *short* story.\n"
+---
+# Book
+
+A *short* story.

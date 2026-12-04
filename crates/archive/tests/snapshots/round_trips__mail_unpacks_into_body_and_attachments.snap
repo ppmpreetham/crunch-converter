@@ -1,0 +1,7 @@
+---
+source: crates/archive/tests/round_trips.rs
+expression: "round_trip(Format::Zip)"
+---
+message.txt: hello archive
+data.csv: a,b
+1,2

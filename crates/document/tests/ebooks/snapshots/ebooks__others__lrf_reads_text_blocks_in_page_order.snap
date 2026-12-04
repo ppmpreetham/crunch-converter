@@ -1,0 +1,10 @@
+---
+source: crates/document/tests/ebooks/others.rs
+expression: "markdown(&lrf(), Format::Lrf)"
+---
+Plain *italic*  
+raw text \& more
+
+Second paragraph
+
+Scrambled block

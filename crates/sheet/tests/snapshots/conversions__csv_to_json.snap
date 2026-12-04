@@ -1,0 +1,20 @@
+---
+source: crates/sheet/tests/conversions.rs
+description: "city,people\nOslo,709000\nBergen\n"
+---
+{
+  "Sheet1": [
+    [
+      "city",
+      "people"
+    ],
+    [
+      "Oslo",
+      709000
+    ],
+    [
+      "Bergen",
+      null
+    ]
+  ]
+}

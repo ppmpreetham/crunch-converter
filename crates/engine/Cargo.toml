@@ -1,0 +1,26 @@
+[package]
+name = "crunch-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+crunch-archive.workspace = true
+crunch-audio.workspace = true
+crunch-core.workspace = true
+crunch-document.workspace = true
+crunch-font.workspace = true
+crunch-image.workspace = true
+crunch-sheet.workspace = true
+crunch-vector.workspace = true
+strum.workspace = true
+
+[dev-dependencies]
+crunch-testing.workspace = true
+
+[features]
+gpl = ["crunch-audio/gpl"]
+
+[lints]
+workspace = true

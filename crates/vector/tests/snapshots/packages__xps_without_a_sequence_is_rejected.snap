@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/packages.rs
+expression: "svg(&package(&[(\"readme.txt\", b\"hello\")]), Format::Xps)"
+---
+error: cannot read the xps input

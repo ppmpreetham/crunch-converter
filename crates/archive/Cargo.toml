@@ -1,0 +1,26 @@
+[package]
+name = "crunch-archive"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ar = "0.9"
+bzip2 = "0.6"
+cpio = "0.4"
+crunch-core.workspace = true
+flate2.workspace = true
+lzma-rust2 = "0.26"
+mail-parser = "1"
+ruzstd = "0.9"
+sevenz-rust2 = "0.24"
+tar = "0.4"
+unarc-rs = { version = "0.8", default-features = false }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+crunch-testing.workspace = true
+
+[lints]
+workspace = true

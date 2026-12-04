@@ -1,0 +1,12 @@
+pub const CATALOG_ID: i32 = 1;
+pub const PAGE_TREE_ID: i32 = 2;
+pub const FIRST_FREE_ID: i32 = 3;
+pub const PAGE_WIDTH: f32 = 595.0;
+pub const PAGE_HEIGHT: f32 = 842.0;
+pub const MARGIN: f32 = 56.0;
+pub const LINE_HEIGHT: f32 = 1.4;
+pub const PARAGRAPH_GAP: f32 = 0.6;
+pub const SANS_ADVANCE: f32 = 0.5;
+pub const MONO_ADVANCE: f32 = 0.6;
+pub const POINTS_PER_PIXEL: f32 = 0.75;
+pub const ENCODING: &[u8] = b"WinAnsiEncoding";

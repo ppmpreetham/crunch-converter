@@ -1,0 +1,19 @@
+---
+source: crates/document/tests/iwork.rs
+expression: "markdown(include_bytes!(\"fixtures/sample.key\"), Format::Key)"
+---
+## Slide 1
+
+A sample presentation
+
+For the Apache Tika project
+
+## Slide 2
+
+Slide 1
+
+Some random text for the sake of testability.
+
+## Slide 3
+
+Slide 3

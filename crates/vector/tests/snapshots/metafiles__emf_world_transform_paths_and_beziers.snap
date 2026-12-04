@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/metafiles.rs
+expression: "svg(&input, Format::Emf)"
+---
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 101.769 101.769" width="101.769" height="101.769"><path d="M5 5C25 5 45 25 45 45Z" fill="#00ff00"/><path d="M85 65C85 53.954 76.046 45 65 45L65 65Z" fill="none" stroke="#0000ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>

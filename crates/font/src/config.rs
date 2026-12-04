@@ -1,0 +1,13 @@
+pub const WOFF2_QUALITY: u8 = 11;
+pub const WOFF_SIGNATURE: &[u8; 4] = b"wOFF";
+pub const WOFF_HEADER_SIZE: usize = 44;
+pub const WOFF_ENTRY_SIZE: usize = 20;
+pub const SFNT_HEADER_SIZE: usize = 12;
+pub const SFNT_ENTRY_SIZE: usize = 16;
+pub const ZLIB_LEVEL: u8 = 9;
+pub const EOT_VERSION: u32 = 0x0001_0000;
+pub const EOT_MAGIC: u16 = 0x504c;
+pub const EOT_DEFAULT_CHARSET: u8 = 1;
+pub const EOT_COMPRESSED: u32 = 0x4;
+pub const EOT_XOR_ENCRYPTED: u32 = 0x1000_0000;
+pub const EOT_XOR_KEY: u8 = 0x50;

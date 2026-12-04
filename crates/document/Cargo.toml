@@ -1,0 +1,28 @@
+[package]
+name = "crunch-document"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+bzip2 = "0.6"
+cfb = "0.16"
+crunch-core.workspace = true
+crunch-iwork.workspace = true
+crunch-pdf.workspace = true
+docx-rs = { version = "0.4", default-features = false }
+flate2.workspace = true
+htmd = "0.7"
+mobi = "0.8"
+pdf-extract = "0.12"
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+quick-xml.workspace = true
+rtf-parser = "0.5"
+zip.workspace = true
+
+[dev-dependencies]
+crunch-testing.workspace = true
+
+[lints]
+workspace = true

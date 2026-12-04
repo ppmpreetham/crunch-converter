@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/packages.rs
+expression: "svg(b\"(DWF V00.55)(W2D V00.55)\", Format::Dwf)"
+---
+error: cannot read the dwf input

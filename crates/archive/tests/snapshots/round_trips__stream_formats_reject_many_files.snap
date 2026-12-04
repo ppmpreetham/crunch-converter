@@ -1,0 +1,5 @@
+---
+source: crates/archive/tests/round_trips.rs
+expression: "round_trip(Format::Gz)"
+---
+error: cannot write the gz output

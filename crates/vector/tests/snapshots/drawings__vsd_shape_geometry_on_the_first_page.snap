@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/drawings.rs
+expression: "svg(&input, Format::Vsd)"
+---
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 384 192" width="384" height="192"><path d="M96 144L288 144C314.51 144 336 122.51 336 96C336 69.49 314.51 48 288 48L96 144" fill="#ffff00" fill-rule="evenodd" stroke="#0000ff" stroke-width="1.92" stroke-linejoin="round" stroke-linecap="round"/></svg>

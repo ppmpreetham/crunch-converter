@@ -1,0 +1,13 @@
+---
+source: crates/document/tests/ebooks/palm.rs
+expression: "markdown(pml.as_bytes(), Format::Pml)"
+---
+### Section
+
+**Centered**
+
+2 and 3, old \\ path
+
+* * *
+
+Note text

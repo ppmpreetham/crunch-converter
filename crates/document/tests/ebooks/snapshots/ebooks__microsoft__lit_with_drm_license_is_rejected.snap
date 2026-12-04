@@ -1,0 +1,5 @@
+---
+source: crates/document/tests/ebooks/microsoft.rs
+expression: "markdown(&book, Format::Lit)"
+---
+error: cannot read the lit input: this LIT book is DRM protected

@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/text_formats.rs
+description: "%!PS\n{ } loop\n"
+---
+error: cannot read the ps input

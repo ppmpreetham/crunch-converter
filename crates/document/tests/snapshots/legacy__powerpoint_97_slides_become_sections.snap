@@ -1,0 +1,17 @@
+---
+source: crates/document/tests/legacy.rs
+expression: "markdown(include_bytes!(\"fixtures/sample.ppt\"), Format::Ppt)"
+---
+## Slide 1
+
+Deck Title
+
+Subtitle line
+
+## Slide 2
+
+Second Slide
+
+Point one
+
+Point two

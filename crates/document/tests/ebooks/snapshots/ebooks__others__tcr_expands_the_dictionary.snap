@@ -1,0 +1,7 @@
+---
+source: crates/document/tests/ebooks/others.rs
+expression: "markdown(&file, Format::Tcr)"
+---
+Hello world.
+
+Bye \*x\*

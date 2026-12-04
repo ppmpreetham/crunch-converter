@@ -1,0 +1,6 @@
+---
+source: crates/sheet/tests/conversions.rs
+description: "item,count,flag\napples,12,yes\n"
+---
+item,count,flag
+apples,12,yes

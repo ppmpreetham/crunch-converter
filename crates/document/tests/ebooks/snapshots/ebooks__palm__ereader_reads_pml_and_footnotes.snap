@@ -1,0 +1,13 @@
+---
+source: crates/document/tests/ebooks/palm.rs
+expression: "markdown(&palm_database(b\"PNRdPPrs\", &records), Format::Pdb)"
+---
+# Chapter One
+
+It was a **dark** and *stormy* night1.
+
+Café and été
+
+# Footnotes
+
+A footnote.

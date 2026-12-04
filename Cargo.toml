@@ -1,0 +1,52 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.88"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+warnings = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+
+[workspace.dependencies]
+crunch-archive = { path = "crates/archive" }
+crunch-audio = { path = "crates/audio" }
+crunch-core = { path = "crates/core" }
+crunch-document = { path = "crates/document" }
+crunch-engine = { path = "crates/engine" }
+crunch-font = { path = "crates/font" }
+crunch-image = { path = "crates/image" }
+crunch-iwork = { path = "crates/iwork" }
+crunch-pdf = { path = "crates/pdf" }
+crunch-sheet = { path = "crates/sheet" }
+crunch-testing = { path = "crates/testing" }
+crunch-vector = { path = "crates/vector" }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+indoc = "2"
+insta = "1"
+miette = "7.6"
+quick-xml = "0.41"
+strum = { version = "0.28", features = ["derive"] }
+thiserror = "2.0"
+zip = { version = "8", default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2

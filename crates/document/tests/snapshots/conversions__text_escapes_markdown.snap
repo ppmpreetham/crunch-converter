@@ -1,0 +1,8 @@
+---
+source: crates/document/tests/conversions.rs
+description: "# not a heading\nprice: 5 * 3_000\n\nsecond paragraph\n"
+---
+\# not a heading
+price: 5 \* 3\_000
+
+second paragraph

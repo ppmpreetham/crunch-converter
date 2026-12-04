@@ -1,0 +1,16 @@
+pub const JPEG_QUALITY: u8 = 90;
+pub const AVIF_SPEED: u8 = 8;
+pub const AVIF_QUALITY: u8 = 80;
+pub const ICO_SIZE: u32 = 256;
+pub const ICNS_SIZE: u32 = 512;
+pub const PCX_DPI: (u16, u16) = (300, 300);
+pub const PDF_SCALE: f32 = 2.0;
+pub const MAX_PIXELS: usize = 1 << 26;
+pub const MAX_REDUCTION: usize = 12;
+pub const MAX_JB2_CELLS: usize = 1 << 22;
+pub const MAX_JB2_RECORDS: usize = 1 << 22;
+pub const MAX_BZZ_BYTES: usize = 1 << 24;
+pub const MAX_DJVU_CHUNKS: usize = 1 << 16;
+pub const MAX_XCF_LAYERS: usize = 1 << 12;
+pub const MAX_XCF_PROPERTIES: usize = 1 << 12;
+pub const COMIC_ORDER_FILE: &str = "comics.txt";

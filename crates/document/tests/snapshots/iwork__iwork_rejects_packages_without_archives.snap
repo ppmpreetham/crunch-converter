@@ -1,0 +1,5 @@
+---
+source: crates/document/tests/iwork.rs
+expression: "markdown(&package(\"readme.txt\", \"hello\"), Format::Pages)"
+---
+error: cannot read the pages input

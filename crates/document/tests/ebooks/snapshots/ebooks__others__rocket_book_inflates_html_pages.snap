@@ -1,0 +1,9 @@
+---
+source: crates/document/tests/ebooks/others.rs
+expression: "markdown(&rocket_book(), Format::Rb)"
+---
+# Rocket
+
+First chunk joined.
+
+Café notes

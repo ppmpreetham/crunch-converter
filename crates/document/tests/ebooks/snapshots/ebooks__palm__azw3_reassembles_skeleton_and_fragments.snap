@@ -1,0 +1,7 @@
+---
+source: crates/document/tests/ebooks/palm.rs
+expression: "markdown(&kindle(0), Format::Azw3)"
+---
+# Kindle
+
+Hello **KF8** world.

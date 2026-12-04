@@ -1,0 +1,8 @@
+---
+source: crates/document/tests/conversions.rs
+description: "## Section\n\nText with a\\\nbreak.\n"
+---
+## Section
+
+Text with a
+break.

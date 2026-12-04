@@ -1,0 +1,9 @@
+---
+source: crates/document/tests/ebooks/others.rs
+expression: "markdown(&bambook(), Format::Snb)"
+---
+## Chapter 1
+
+First line
+
+Second \<line\> 中

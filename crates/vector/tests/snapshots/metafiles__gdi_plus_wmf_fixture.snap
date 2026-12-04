@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/metafiles.rs
+expression: "svg(include_bytes!(\"fixtures/shapes.wmf\"), Format::Wmf)"
+---
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 120" width="200" height="120"><path d="M10 10L10 50L90 50L90 10L10 10Z" fill="#ff0000" fill-rule="evenodd"/><path d="M180 35L180 38L179 40L178 42L177 45L175 47L173 49L171 51L168 53L165 54L162 56L156 58L148 60L144 60L140 60L136 60L132 60L124 58L118 56L115 54L112 53L109 51L107 49L105 47L103 45L102 42L101 40L100 38L100 35L100 32L101 30L102 28L103 25L105 23L107 21L109 19L112 17L115 16L118 14L124 12L132 11L136 10L140 10L144 10L148 11L156 12L162 14L165 16L168 17L171 19L173 21L175 23L177 25L178 28L179 30L180 32L180 35" fill="none" stroke="#0000ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 100L190 70" fill="none" stroke="#008000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><text transform="matrix(1 0 0 1 23 84)" font-size="16" fill="#000000" xml:space="preserve" font-family="Arial">EMF</text></svg>

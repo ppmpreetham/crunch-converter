@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/conversions.rs
+description: "  0\nSECTION\n  2\nENTITIES\n  0\nLINE\n 10\n0.0\n 20\n0.0\n 11\n100.0\n 21\n50.0\n  0\nCIRCLE\n 10\n50.0\n 20\n25.0\n 40\n10.0\n  0\nARC\n 10\n0.0\n 20\n0.0\n 40\n20.0\n 50\n0.0\n 51\n270.0\n  0\nENDSEC\n  0\nEOF\n"
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -50 120 70" width="120" height="70"><g transform="scale(1,-1)" fill="none" stroke="black" stroke-width="0.24"><line x1="0" y1="0" x2="100" y2="50"/><circle cx="50" cy="25" r="10"/><path d="M20 0A20 20 0 1 1 -0.000000000000003673940397442059 -20"/></g></svg>

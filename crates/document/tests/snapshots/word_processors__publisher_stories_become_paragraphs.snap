@@ -1,0 +1,10 @@
+---
+source: crates/document/tests/word_processors.rs
+expression: "markdown(&publisher(), Format::Pub)"
+---
+Front page
+
+Headline story
+
+Second
+box	with tab

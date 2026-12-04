@@ -1,0 +1,13 @@
+[package]
+name = "crunch-iwork"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+crunch-core.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true

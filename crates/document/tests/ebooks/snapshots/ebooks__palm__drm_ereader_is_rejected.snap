@@ -1,0 +1,5 @@
+---
+source: crates/document/tests/ebooks/palm.rs
+expression: "markdown(&palm_database(b\"PNRdPPrs\", &[header]), Format::Pdb)"
+---
+error: cannot read the pdb input: this eReader book is DRM protected

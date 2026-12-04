@@ -1,0 +1,11 @@
+---
+source: crates/document/tests/iwork.rs
+expression: "markdown(&package(\"index.apxl\", xml), Format::Key)"
+---
+## Slide 1
+
+Opening
+
+## Slide 2
+
+Closing

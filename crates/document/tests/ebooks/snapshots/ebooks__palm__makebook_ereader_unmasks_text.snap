@@ -1,0 +1,7 @@
+---
+source: crates/document/tests/ebooks/palm.rs
+expression: "markdown(&palm_database(b\"PNRdPPrs\", &[header, text]), Format::Pdb)"
+---
+## Masked
+
+Plain words.

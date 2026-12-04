@@ -1,0 +1,19 @@
+[package]
+name = "crunch-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+crunch-core.workspace = true
+flacenc = "0.5"
+flate2.workspace = true
+hound = "3"
+symphonia = { version = "0.6", default-features = false, features = ["aac", "adpcm", "alac", "flac", "mp3", "pcm", "vorbis", "caf", "isomp4", "mkv", "ogg", "aiff", "wav"] }
+
+[features]
+gpl = []
+
+[lints]
+workspace = true

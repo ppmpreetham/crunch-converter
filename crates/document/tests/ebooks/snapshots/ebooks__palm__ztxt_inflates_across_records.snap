@@ -1,0 +1,7 @@
+---
+source: crates/document/tests/ebooks/palm.rs
+expression: "markdown(&book, Format::Pdb)"
+---
+First paragraph of zTXT.
+
+Second \*paragraph\*.

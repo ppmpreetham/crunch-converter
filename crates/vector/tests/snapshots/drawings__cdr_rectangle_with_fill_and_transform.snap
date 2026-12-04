@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/drawings.rs
+expression: "svg(&cdr_document(), Format::Cdr)"
+---
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 192 96" width="192" height="96"><path d="M120 48L216 48L216 0L120 0Z" fill="#ff8000" fill-rule="evenodd"/></svg>

@@ -1,0 +1,8 @@
+---
+source: crates/document/tests/iwork.rs
+expression: "markdown(&package(\"index.xml\", xml), Format::Pages)"
+---
+First
+line & more
+
+Second	column

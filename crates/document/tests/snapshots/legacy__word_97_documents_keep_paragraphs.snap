@@ -1,0 +1,9 @@
+---
+source: crates/document/tests/legacy.rs
+expression: "markdown(include_bytes!(\"fixtures/sample.doc\"), Format::Doc)"
+---
+Legacy Title
+
+First paragraph from Word 97.
+
+Second paragraph with café.

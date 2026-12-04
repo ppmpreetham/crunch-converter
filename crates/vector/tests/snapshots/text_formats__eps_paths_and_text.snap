@@ -1,0 +1,5 @@
+---
+source: crates/vector/tests/text_formats.rs
+description: "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 0 0 200 100\n/square { newpath 0 0 moveto 40 0 rlineto 0 40 rlineto -40 0 rlineto closepath } def\ngsave 10 10 translate 1 0 0 setrgbcolor square fill grestore\ngsave 60 10 translate 0 0 1 setrgbcolor 2 setlinewidth square stroke grestore\nnewpath 150 50 30 0 360 arc closepath 0.5 setgray fill\n/Helvetica findfont 12 scalefont setfont\n10 80 moveto (Hello) show\nshowpage\n"
+---
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 100" width="200" height="100"><path d="M10 90L50 90L50 50L10 50Z" fill="#ff0000"/><path d="M60 90L100 90L100 50L60 50Z" fill="none" stroke="#0000ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M180 50C180 33.431 166.569 20 150 20C133.431 20 120 33.431 120 50C120 66.569 133.431 80 150 80C166.569 80 180 66.569 180 50Z" fill="#808080"/><text transform="matrix(1 0 0 1 10 20)" font-size="12" fill="#808080" xml:space="preserve" font-family="Arial">Hello</text></svg>

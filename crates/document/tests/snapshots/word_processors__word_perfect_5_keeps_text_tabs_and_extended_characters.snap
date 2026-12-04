@@ -1,0 +1,9 @@
+---
+source: crates/document/tests/word_processors.rs
+expression: "markdown(&file, Format::Wpd)"
+---
+Hello there
+
+Café soft wrap
+
+Last

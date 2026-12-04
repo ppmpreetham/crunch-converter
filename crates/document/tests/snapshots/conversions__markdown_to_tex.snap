@@ -1,0 +1,13 @@
+---
+source: crates/document/tests/conversions.rs
+description: "## Costs & Fees\n\nPay 100% of `$total` **now**.\n"
+---
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\begin{document}
+
+\subsection{Costs \& Fees}
+
+Pay 100\% of \texttt{\$total} \textbf{now}.
+
+\end{document}

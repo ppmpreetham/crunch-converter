@@ -1,0 +1,8 @@
+---
+source: crates/document/tests/ebooks/microsoft.rs
+expression: "markdown(&lit(&[]), Format::Lit)"
+---
+Hello **bold** world  
+café — 1 < 2
+
+Atom element
