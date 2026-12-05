@@ -6,3 +6,4 @@ public/vendor/
 src/data/manifest.json
 src/data/engines.json
 src/data/offline.json
+.wrangler/

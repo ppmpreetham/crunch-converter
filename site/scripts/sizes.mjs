@@ -5,7 +5,10 @@ const domains = existsSync("public/wasm") ? readdirSync("public/wasm") : [];
 const engines = Object.fromEntries(domains.map((domain) => [domain, statSync(`public/wasm/${domain}/engine_bg.wasm`).size]));
 const owned = [
   ...domains.flatMap((domain) => [`wasm/${domain}/engine.js`, `wasm/${domain}/engine_bg.wasm`].map((path) => ({ path, engine: domain }))),
-  ...["vendor/ffmpeg-core/ffmpeg-core.js", "vendor/ffmpeg-core/ffmpeg-core.wasm"].map((path) => ({ path, engine: "ffmpeg" })),
+  ...(existsSync("public/vendor/ffmpeg-core") ? readdirSync("public/vendor/ffmpeg-core") : [])
+    .filter((name) => name === "ffmpeg-core.js" || /^ffmpeg-core\.wasm\.part\d+$/.test(name))
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
+    .map((name) => ({ path: `vendor/ffmpeg-core/${name}`, engine: "ffmpeg" })),
 ].filter(({ path }) => existsSync(`public/${path}`));
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex").slice(0, 12);
 const files = owned.map(({ path, engine }) => {

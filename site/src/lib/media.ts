@@ -9,12 +9,22 @@ const CORE = "vendor/ffmpeg-core/";
 
 let loading: Promise<FFmpeg> | undefined;
 
+const pieces = (file: string) => offline.files.filter((entry) => entry.path === `${CORE}${file}` || entry.path.startsWith(`${CORE}${file}.part`));
+
 async function blob(file: string, type: string, share: number, offset: number): Promise<string> {
-  const size = offline.files.find((entry) => entry.path === `${CORE}${file}`)?.size ?? 1;
-  const bytes = await load(`${CORE}${file}`, (received) => {
-    report({ engine: FFMPEG, loaded: offset + Math.min(received / size, 1) * share, total: 1, ready: false });
-  });
-  return URL.createObjectURL(new Blob([bytes], { type }));
+  const files = pieces(file);
+  const size = Math.max(files.reduce((sum, entry) => sum + entry.size, 0), 1);
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  let done = 0;
+  for (const entry of files) {
+    chunks.push(
+      await load(entry.path, (received) => {
+        report({ engine: FFMPEG, loaded: offset + Math.min((done + received) / size, 1) * share, total: 1, ready: false });
+      }),
+    );
+    done += entry.size;
+  }
+  return URL.createObjectURL(new Blob(chunks, { type }));
 }
 
 async function create(): Promise<FFmpeg> {
