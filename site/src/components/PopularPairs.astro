@@ -1,0 +1,90 @@
+---
+import { format, label, title } from "../lib/catalog";
+import { pairs } from "../lib/pairs";
+import { base } from "../lib/paths";
+
+const groups = [...new Set(pairs.map((pair) => format(pair.from)?.category ?? "other"))].map((category) => ({
+  category,
+  items: pairs.filter((pair) => (format(pair.from)?.category ?? "other") === category),
+}));
+---
+
+<section class="container popular" id="popular">
+  <h2>Popular conversions</h2>
+  <p>The conversions people look for most, each with its own page.</p>
+  <div class="groups">
+    {
+      groups.map((group) => (
+        <div class="group">
+          <h3>{title(group.category)}</h3>
+          <ul class="chips">
+            {group.items.map((pair) => (
+              <li>
+                <a class="chip" href={`${base}${pair.slug}`}>
+                  {label(pair.from)} to {label(pair.to)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import { mountGlide } from "../scripts/glide";
+
+  document.querySelectorAll<HTMLElement>("#popular .groups").forEach((groups) => mountGlide(groups, ".chip", "ring"));
+</script>
+
+<style>
+  .popular {
+    padding-top: var(--section-space);
+  }
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: var(--text-heading);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .popular > p {
+    margin: 0 0 22px;
+    color: var(--muted);
+  }
+
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 24px 32px;
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: var(--text-micro);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chip {
+    padding-inline: 12px;
+  }
+
+  @media (hover: hover) {
+    .groups .chip:hover {
+      border-color: var(--border);
+    }
+  }
+</style>

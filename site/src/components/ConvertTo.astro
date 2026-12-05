@@ -2,6 +2,8 @@
 import { label } from "../lib/catalog";
 import { converterLink } from "../lib/pages";
 import { plans, via } from "../lib/planner";
+import { pairFor } from "../lib/pairs";
+import { base } from "../lib/paths";
 
 interface Props {
   from: string;
@@ -24,7 +26,7 @@ const direct = targets.filter((target) => target.steps.length === 0).length;
     {
       targets.map((target) => (
         <li>
-          <a class:list={["chip", { via: target.steps.length > 0 }]} href={`${converterLink(from)}?to=${encodeURIComponent(target.to)}#convert`} title={target.steps.length > 0 ? `Through ${target.steps.map(label).join(" → ")}` : undefined}>
+          <a class:list={["chip", { via: target.steps.length > 0 }]} href={pairFor(from, target.to) ? `${base}${pairFor(from, target.to)!.slug}` : `${converterLink(from)}?to=${encodeURIComponent(target.to)}#convert`} title={target.steps.length > 0 ? `Through ${target.steps.map(label).join(" → ")}` : undefined}>
             {label(from)} to {label(target.to)}
           </a>
         </li>

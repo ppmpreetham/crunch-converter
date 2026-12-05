@@ -4,6 +4,7 @@ import Hero from "../components/Hero.astro";
 import Converters from "../components/Converters.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import Compare from "../components/Compare.astro";
+import PopularPairs from "../components/PopularPairs.astro";
 import { categories, formatCount } from "../lib/catalog";
 import { converterLink, readableIn } from "../lib/pages";
 
@@ -16,6 +17,7 @@ const lead = `Convert documents, images, audio, video, spreadsheets, ebooks, arc
 <Base title="Free file converter, no uploads" description={lead}>
   <Hero heading="File Converter" lead={lead} />
   <Converters heading="All Converters" lead={`Yeah, that’s around ${formatCount} formats`} groups={groups} link={converterLink} />
+  <PopularPairs />
   <Compare />
   <HowItWorks />
 </Base>

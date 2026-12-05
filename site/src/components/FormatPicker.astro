@@ -5,14 +5,15 @@ import { iconFor } from "../lib/icons";
 
 interface Props {
   from?: string | undefined;
+  to?: string | undefined;
   category?: string | undefined;
 }
 
-const { from, category } = Astro.props;
+const { from, to, category } = Astro.props;
 const interest = { interestfor: "format-panel" };
 ---
 
-<div class="picker" data-picker data-from={from ?? ""} data-category={category ?? ""}>
+<div class="picker" data-picker data-from={from ?? ""} data-to={to ?? ""} data-category={category ?? ""}>
   <button class="slot glass" type="button" data-slot="from" popovertarget="format-panel" popovertargetaction="show" {...interest} aria-label="Choose the source format">
     <span class="face" data-face>
       <Icon name="file" weight="fill" size={40} />

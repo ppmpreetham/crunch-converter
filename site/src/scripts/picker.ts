@@ -205,5 +205,5 @@ export function mountPicker(root: HTMLElement): void {
   });
   const params = new URLSearchParams(location.search);
   choose("from", root.dataset["from"] || params.get("from") || undefined);
-  choose("to", params.get("to") || undefined);
+  choose("to", root.dataset["to"] || params.get("to") || undefined);
 }

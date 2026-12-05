@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import PairDetails from "../components/PairDetails.astro";
+import { format, label } from "../lib/catalog";
+import { facts } from "../lib/formats-info";
+import { notes, pairs, type Pair } from "../lib/pairs";
+
+export function getStaticPaths() {
+  return pairs.map((pair) => ({ params: { from: pair.from, to: pair.to }, props: { pair } }));
+}
+
+interface Props {
+  pair: Pair;
+}
+
+const { pair } = Astro.props;
+const A = label(pair.from);
+const B = label(pair.to);
+const heading = `${A} to ${B} Converter`;
+const target = facts[pair.to]!;
+const first = notes(pair)[0];
+const lead = `Turn ${A} files into ${B} right in your browser. ${target.about} Nothing is uploaded.`;
+const description = `Convert ${A} to ${B} free in your browser, no upload or sign-up.${first ? ` ${first}` : ""}`.slice(0, 158);
+---
+
+<Base title={`${heading}: free, no upload`} description={description} crumb={heading}>
+  <Hero heading={heading} lead={lead} from={pair.from} to={pair.to} category={format(pair.from)?.category} />
+  <PairDetails pair={pair} />
+</Base>

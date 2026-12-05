@@ -1,0 +1,230 @@
+---
+import Icon from "./Icon.astro";
+import engineSizes from "../data/engines.json";
+import offline from "../data/offline.json";
+import { label } from "../lib/catalog";
+import { facts, type FormatFacts } from "../lib/formats-info";
+import { guides } from "../lib/format-guides";
+import { converterLink } from "../lib/pages";
+import { engines, notes, related, tipFor, type Pair } from "../lib/pairs";
+import { plans, via } from "../lib/planner";
+import { base } from "../lib/paths";
+import { engineLabels } from "../lib/site";
+
+interface Props {
+  pair: Pair;
+}
+
+const MEGABYTE = 1_000_000;
+const { pair } = Astro.props;
+const A = label(pair.from);
+const B = label(pair.to);
+const a = facts[pair.from]!;
+const b = facts[pair.to]!;
+const source = guides[pair.from];
+const target = guides[pair.to];
+const expect = notes(pair);
+const sizes: Record<string, number> = { ...engineSizes, ffmpeg: offline.files.filter((file) => file.engine === "ffmpeg").reduce((sum, file) => sum + file.size, 0) };
+const engine = engines(pair)[0] ?? "ffmpeg";
+const engineName = engineLabels[engine] ?? engine;
+const megabytes = Math.max(1, Math.round((sizes[engine] ?? 0) / MEGABYTE));
+const yesNo = (value: boolean | undefined) => (value === undefined ? undefined : value ? "Yes" : "No");
+const compression = (format: FormatFacts) => (format.compression === "both" ? "Lossy or lossless" : format.compression === "lossy" ? "Lossy" : format.compression === "lossless" ? "Lossless" : undefined);
+const rows = [
+  { label: "Full name", values: [a.name, b.name] },
+  { label: "Type", values: [a.kind, b.kind].map((kind) => kind.charAt(0).toUpperCase() + kind.slice(1)) },
+  { label: "Compression", values: [compression(a), compression(b)] },
+  { label: "Transparency", values: [yesNo(a.transparency), yesNo(b.transparency)] },
+  { label: "Animation", values: [yesNo(a.animation), yesNo(b.animation)] },
+].filter((row) => row.values.some(Boolean));
+const others = related(pair);
+const alternatives = [...plans(pair.from).entries()].filter(([to]) => to !== pair.to);
+const direct = alternatives.filter(([, plan]) => via(plan).length === 0).map(([to]) => label(to));
+const shown = direct.slice(0, 10);
+---
+
+<section class="container details" id="details">
+  <div class="intro">
+    <h2>Why convert {A} to {B}</h2>
+    <p><b>{A}</b> ({a.name}): {a.about} {source?.limits}</p>
+    <p><b>{B}</b> ({b.name}): {b.about} {target?.strengths}</p>
+    {tipFor(pair) && <p class="tip">{tipFor(pair)}</p>}
+  </div>
+
+  {
+    expect.length > 0 && (
+      <div class="block">
+        <h2>What to expect</h2>
+        <ul class="notes">
+          {expect.map((note) => (
+            <li>
+              <Icon name="info" size={18} />
+              <span>{note}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  <div class="block">
+    <h2>{A} vs {B}</h2>
+    <div class="frame glass">
+      <table>
+        <caption class="visually-hidden">{A} and {B} compared</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">{A}</th>
+            <th scope="col">{B}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                {row.values.map((value) => <td>{value ?? "Varies"}</td>)}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {
+    source && target && (
+      <div class="block">
+        <h2>Where the files open</h2>
+        <p><b>{B}</b>: {target.opens}</p>
+        <p><b>{A}</b>: {source.opens}</p>
+      </div>
+    )
+  }
+
+  <div class="block">
+    <h2>How it runs</h2>
+    <p>One step with the {engineName} engine ({megabytes} MB, downloaded once and kept on your device). Your file stays in your browser.</p>
+  </div>
+
+  <div class="block">
+    <h2>More from {A}</h2>
+    <p>
+      Besides {B}, {A} files convert to {alternatives.length} other formats here, {direct.length} of them in one step:{" "}
+      {shown.join(", ")}{direct.length > shown.length ? ` and ${direct.length - shown.length} more` : ""}.
+    </p>
+  </div>
+
+  <div class="block">
+    <h2>Related conversions</h2>
+    <ul class="chips">
+      {others.map((other) => <li><a class="chip" href={`${base}${other.slug}`}>{label(other.from)} to {label(other.to)}</a></li>)}
+      <li><a class="chip" href={converterLink(pair.from)}>All {A} conversions</a></li>
+      <li><a class="chip" href={converterLink(pair.to)}>All {B} conversions</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .details {
+    display: grid;
+    gap: 40px;
+    max-width: 860px;
+    padding-top: var(--section-space);
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: var(--text-heading);
+    letter-spacing: var(--tracking-display);
+  }
+
+  p {
+    max-width: 68ch;
+    margin: 0 0 10px;
+    color: var(--muted);
+  }
+
+  b {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .tip {
+    padding-inline-start: 14px;
+    border-inline-start: 2px solid var(--accent);
+    color: var(--text);
+  }
+
+  .notes {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .notes li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: start;
+    color: var(--muted);
+  }
+
+  .notes :global(.icon) {
+    margin-top: 3px;
+    color: var(--text);
+  }
+
+  .frame {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-ui);
+  }
+
+  th,
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    text-align: start;
+    font-weight: 400;
+  }
+
+  thead th {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  th[scope="row"] {
+    color: var(--muted);
+  }
+
+  td {
+    color: var(--text);
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chip {
+    padding-inline: 12px;
+  }
+</style>

@@ -9,10 +9,11 @@ interface Props {
   heading: string;
   lead: string;
   from?: string | undefined;
+  to?: string | undefined;
   category?: string | undefined;
 }
 
-const { heading, lead, from, category } = Astro.props;
+const { heading, lead, from, to, category } = Astro.props;
 ---
 
 <section class="hero">
@@ -24,7 +25,7 @@ const { heading, lead, from, category } = Astro.props;
         {facts.map((fact) => <li><Icon name="check-circle" weight="fill" size={18} />{fact}</li>)}
       </ul>
     </div>
-    <FormatPicker from={from} category={category} />
+    <FormatPicker from={from} to={to} category={category} />
   </div>
 </section>
 <div class="container drop" id="convert">

@@ -2,6 +2,7 @@ import { categories, formatCount, label, title } from "./catalog";
 import { base } from "./paths";
 import { readableIn } from "./pages";
 import { plans, via } from "./planner";
+import { pairs } from "./pairs";
 import { author, authorSite, cloudConvertFormats, name, repository, summary } from "./site";
 
 type Link = (path: string) => string;
@@ -65,6 +66,10 @@ export function llmsSummary(site: URL | undefined): string {
     ...converters,
     "",
     ...questions(link),
+    "",
+    "## Popular conversions",
+    "",
+    pairs.map((pair) => `[${label(pair.from)} to ${label(pair.to)}](${link(pair.slug)})`).join(", "),
     "",
     "## More",
     "",
