@@ -1,0 +1,14 @@
+---
+import { RADII, dash } from "../lib/spinner";
+
+interface Props {
+  size?: number;
+}
+
+const { size = 16 } = Astro.props;
+const arcs = RADII.map((radius, step) => ({ radius, step, dash: dash(radius) }));
+---
+
+<svg class="cascade" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  {arcs.map((arc) => <circle cx="12" cy="12" r={arc.radius} stroke-dasharray={arc.dash} style={`--step: ${arc.step}`} />)}
+</svg>

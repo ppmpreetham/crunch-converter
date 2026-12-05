@@ -1,0 +1,99 @@
+---
+import Icon from "./Icon.astro";
+
+const steps = [
+  { icon: "file-arrow-down", heading: "Drop a file", text: "We read the format from its name." },
+  { icon: "swap", heading: "Pick any format", text: "If no direct route exists, converters are chained, like DOCX to PDF to PNG." },
+  { icon: "lightning", heading: "Low bandwidth", text: "Bandwidth is saved as you don't have to upload your files online" },
+  { icon: "lock-simple", heading: "Stays on your device", text: "Nothing is uploaded. Save the result when it’s done." },
+];
+---
+
+<section class="container how" id="how">
+  <h2>How it works</h2>
+  <ol>
+    {
+      steps.map((step) => (
+        <li class="glass">
+          <span class="badge">
+            <Icon name={step.icon} weight="bold" size={20} />
+          </span>
+          <h3>{step.heading}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .how {
+    padding-top: var(--section-space);
+  }
+
+  h2 {
+    margin: 0 0 24px;
+    font-size: var(--text-heading);
+    letter-spacing: var(--tracking-display);
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .badge {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  h3 {
+    margin: 14px 0 4px;
+    font-size: var(--text-body);
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-ui);
+  }
+  @media (max-width: 640px) {
+    ol {
+      gap: 10px;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 14px;
+      align-items: start;
+      padding: 14px 16px;
+    }
+
+    .badge {
+      grid-row: span 2;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+    }
+
+    h3 {
+      margin: 0 0 2px;
+    }
+  }
+</style>

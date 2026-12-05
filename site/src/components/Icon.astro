@@ -1,0 +1,14 @@
+---
+import { phosphor, type Weight } from "../lib/phosphor";
+
+interface Props {
+  name: string;
+  weight?: Weight;
+  size?: number;
+}
+
+const { name, weight = "regular", size = 20 } = Astro.props;
+const svg = phosphor(name, weight).replace("<svg ", `<svg class="icon" width="${size}" height="${size}" aria-hidden="true" focusable="false" `);
+---
+
+<Fragment set:html={svg} />

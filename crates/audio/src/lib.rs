@@ -4,7 +4,6 @@ mod encode;
 mod le;
 mod resample;
 mod sf2;
-#[cfg(feature = "gpl")]
 mod sfark;
 
 use crunch_core::{BoxError, ConvertError, Format};
@@ -29,7 +28,8 @@ pub fn reads(format: Format) -> bool {
             | Format::Aiff
             | Format::Caf
             | Format::Sf2
-    ) || (cfg!(feature = "gpl") && format == Format::Sfark)
+            | Format::Sfark
+    )
 }
 
 #[must_use]
@@ -52,7 +52,6 @@ pub fn convert(input: &[u8], from: Format, to: Format) -> Result<Vec<u8>, Conver
 fn read(input: &[u8], from: Format) -> Result<Pcm, BoxError> {
     match from {
         Format::Sf2 => sf2::decode(input),
-        #[cfg(feature = "gpl")]
         Format::Sfark => sf2::decode(&sfark::expand(input)?),
         _ => decode::decode(input, from),
     }

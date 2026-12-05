@@ -7,26 +7,24 @@ A CloudConvert-style file converter that runs entirely in the browser. Native co
 Requires Rust 1.88+, the `wasm32-unknown-unknown` target, `wasm-pack` and Node.
 
 ```sh
-cd web
+cd site
 npm install
-npm run build   # wasm-pack release build into web/pkg, then copies ffmpeg.wasm into web/vendor
-npm run serve   # http://localhost:8080
+npm run wasm      # one release wasm per converter family into public/wasm/<family>
+npm run build     # writes the format/route manifest from Rust, copies ffmpeg.wasm, builds the Astro site
+npm run preview   # http://localhost:4321
 ```
 
-## Licensing and the gpl feature
+The site is Astro. Each converter family (document, sheet, image, vector, archive, font, audio) is its own wasm module, built from `crates/wasm` with one Cargo feature. `crates/manifest` writes the format list and direct routes to `site/src/data/manifest.json`. The page uses that file to plan a conversion before it downloads anything: when there is no direct route it chains up to three converters, ranked by fewest steps, then fewest category changes, then fewest ffmpeg steps. It then downloads only the engines that plan needs and shows their progress. Video goes through ffmpeg.wasm, which is loaded on demand.
 
-The project is MIT. The sfArk decoder (`crates/audio/src/sfark*`) is a port of sfArkLib, which is GPL-3.0-or-later, so it is excluded from the default build. Enabling it makes the resulting binary GPL-3.0-or-later:
+## Licensing
 
-```sh
-wasm-pack build crates/wasm --target web --out-dir ../../web/pkg --release -- --features gpl
-cargo test --workspace --features crunch-wasm/gpl
-```
+The project is MIT. The sfArk decoder (`crates/audio/src/sfark*`) is a port of sfArkLib. It is included in the default build with permission from the sfArk developer.
 
 ## Checks
 
 ```sh
 cargo fmt --all --check
-cargo clippy --workspace --all-targets   # pedantic, warnings are errors; repeat with --features crunch-wasm/gpl
+cargo clippy --workspace --all-targets   # pedantic, warnings are errors
 cargo test --workspace
 deslop-please
 ```
@@ -52,7 +50,7 @@ Every listed format has a reader. These read only part of the file:
 | lwp                 | body, frames and tables                                                                | table cells come after the body text                 |
 | pages, key, numbers | body text, slides, table cells (iWork '13+ and '09 XML)                                | floating text boxes, grouped shapes                  |
 | wpd, sdw, sda, pub  | text and headings                                                                      | layout, images                                       |
-| sfark               | version 2 (gpl build only)                                                             | version 1                                            |
+| sfark               | version 2                                                                              | version 1                                            |
 
 Readers for dmg, alz, rz, cdr, vsd, dwg, dwf, xps, odg and cgm were checked against files built in the tests from the published layouts, not against files saved by the original applications.
 
@@ -64,3 +62,8 @@ Readers for dmg, alz, rz, cdr, vsd, dwg, dwf, xps, odg and cgm were checked agai
 - ttf and otf are both written as the same sfnt data; outlines are not converted between TrueType and CFF.
 - Tar archives yield regular files only; symlinks and hardlinks are skipped.
 - `crates/font/tests/fixtures/FiraMono-subset.ttf` is licensed under the SIL Open Font License. Other fixture folders record their sources in their own README.md.
+
+## Website credits
+
+- Icons and the logo glyph come from [Phosphor Icons](https://phosphoricons.com) (MIT).
+- The loading spinner is a port of `Cascade` from [loading.dev](https://loading.dev/spinners/cascade) by Jakub Krehel (MIT).

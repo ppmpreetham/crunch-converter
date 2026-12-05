@@ -1,0 +1,390 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { categories, readable, inCategory, title } from "../lib/catalog";
+import { iconFor } from "../lib/icons";
+import { base } from "../lib/paths";
+import { repository } from "../lib/site";
+import { stars } from "../lib/stars";
+
+const menu = categories.filter((category) => inCategory(category).some((format) => readable(format.extension)));
+const starCount = await stars;
+const interest = { interestfor: "tools-menu" };
+---
+
+<header class="header">
+  <div class="container bar glass">
+    <a class="brand" href={base}>
+      <Logo size={26} />
+      <span>crunch<b>convert</b></span>
+    </a>
+    <span class="slash" aria-hidden="true">/</span>
+    <nav aria-label="Main">
+      <button class="nav-item menu-trigger" popovertarget="tools-menu" popovertargetaction="show" type="button" {...interest}>
+        <span class="compact" aria-hidden="true"><Icon name="squares-four" size={18} /></span>
+        <span class="label">Converters</span>
+        <Icon name="caret-down" weight="bold" size={12} />
+      </button>
+      <div id="tools-menu" class="menu anchored" popover>
+        {
+          menu.map((category) => (
+            <a href={`${base}${category}-converter`}>
+              <Icon name={iconFor(category)} size={18} />
+              {title(category)} converter
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+    <div class="actions">
+      <button class="theme" type="button" data-scheme-toggle>
+        <span class="face when-light">
+          <Icon name="sun" size={18} />
+          <span class="visually-hidden">Switch to dark theme</span>
+        </span>
+        <span class="face when-dark">
+          <Icon name="moon" size={18} />
+          <span class="visually-hidden">Switch to light theme</span>
+        </span>
+      </button>
+      <a class="pill tinted" href={`${base}#convert`}>Convert</a>
+      <a class="pill github" href={repository} rel="noopener noreferrer">
+        <Icon name="github-logo" weight="fill" size={16} />
+        <span class:list={["label", { count: starCount }]}>{starCount ?? "GitHub"}</span>
+        {starCount && <span class="visually-hidden">stars on GitHub</span>}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { mountSchemeToggle } from "../scripts/scheme";
+  import { mountGlide } from "../scripts/glide";
+
+  document.querySelectorAll<HTMLButtonElement>("[data-scheme-toggle]").forEach(mountSchemeToggle);
+
+  document.querySelectorAll<HTMLElement>("#tools-menu").forEach((menu) => mountGlide(menu, "a"));
+
+  if (!("interestForElement" in HTMLButtonElement.prototype)) {
+    void import("interestfor");
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding-top: 12px;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 56px;
+    padding: 0 8px 0 10px;
+    border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    border-radius: 999px;
+    box-shadow: 0 1px 0 var(--shadow-highlight) inset, 0 8px 30px -12px var(--shadow-color);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding-inline: 4px 2px;
+    font-size: var(--text-title);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .brand b {
+    font-weight: 800;
+    color: var(--accent-strong);
+  }
+
+  .slash {
+    color: var(--faint);
+    font-size: var(--text-body);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-right: auto;
+  }
+
+  .compact {
+    display: none;
+  }
+
+  .nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 40px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-size: var(--text-caption);
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    transition-property: color, background-color;
+    transition-duration: 140ms;
+    transition-timing-function: var(--ease);
+  }
+
+  .menu {
+    padding: 6px;
+    min-width: 220px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface-raised);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+
+  .menu {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 -8px;
+    transform-origin: top left;
+    transition-property: opacity, scale, translate, display, overlay;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
+  }
+
+  .menu:popover-open {
+    display: grid;
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    transition-duration: 250ms;
+  }
+
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+      scale: 0.96;
+      translate: 0 -8px;
+    }
+  }
+
+  .menu-trigger:has(+ .menu:popover-open) {
+    color: var(--text);
+    background: var(--surface-hover);
+  }
+
+  .menu-trigger > :global(.icon:last-child) {
+    transition-property: rotate;
+    transition-duration: 200ms;
+    transition-timing-function: var(--ease);
+  }
+
+  .menu-trigger:has(+ .menu:popover-open) > :global(.icon:last-child) {
+    rotate: 180deg;
+  }
+
+  .menu :global(.icon) {
+    color: var(--faint);
+  }
+
+  .menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pill,
+  .theme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    position: relative;
+    border-radius: 999px;
+    font-size: var(--text-caption);
+    font-weight: 500;
+    transition-property: color, background-color, border-color, scale;
+    transition-duration: 140ms;
+    transition-timing-function: var(--ease);
+  }
+
+  .pill::after,
+  .theme::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+  }
+
+  .pill:active,
+  .theme:active {
+    scale: 0.96;
+  }
+
+  .tinted {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .github {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .count {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .theme {
+    display: grid;
+    width: 40px;
+    padding: 0;
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .face {
+    grid-area: 1 / 1;
+    display: grid;
+    transition-property: opacity, scale, filter, visibility;
+    transition-duration: 300ms;
+    transition-timing-function: var(--ease);
+  }
+
+  .when-light,
+  :global(:root:has(> head > meta[name="color-scheme"][content="dark"])) .when-light {
+    opacity: 0;
+    scale: 0.25;
+    filter: blur(4px);
+    visibility: hidden;
+  }
+
+  :global(:root:has(> head > meta[name="color-scheme"][content="light"])) .when-light {
+    opacity: 1;
+    scale: 1;
+    filter: none;
+    visibility: visible;
+  }
+
+  :global(:root:has(> head > meta[name="color-scheme"][content="light"])) .when-dark {
+    opacity: 0;
+    scale: 0.25;
+    filter: blur(4px);
+    visibility: hidden;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :global(:root:has(> head > meta[name="color-scheme"][content="light dark"])) .when-light {
+      opacity: 1;
+      scale: 1;
+      filter: none;
+      visibility: visible;
+    }
+
+    :global(:root:has(> head > meta[name="color-scheme"][content="light dark"])) .when-dark {
+      opacity: 0;
+      scale: 0.25;
+      filter: blur(4px);
+      visibility: hidden;
+    }
+  }
+
+  @media (hover: hover) {
+    .nav-item:hover,
+    .theme:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .menu a:hover {
+      color: var(--text);
+    }
+
+    .tinted:hover {
+      background: color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    .github:hover {
+      background: var(--surface-hover);
+    }
+  }
+
+  @media (max-width: 820px) {
+    .tinted {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .bar {
+      gap: 8px;
+    }
+
+    .slash {
+      display: none;
+    }
+
+    .brand span {
+      font-size: var(--text-body);
+    }
+
+    .github {
+      width: 40px;
+      padding: 0;
+    }
+
+    .compact {
+      display: grid;
+    }
+
+    .brand {
+      gap: 8px;
+    }
+
+    .github .label,
+    .menu-trigger .label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .nav-item {
+      padding-inline: 8px;
+    }
+  }
+  @media (max-width: 360px) {
+    .bar,
+    .actions {
+      gap: 4px;
+    }
+
+    .brand span {
+      font-size: var(--text-ui);
+    }
+  }
+</style>

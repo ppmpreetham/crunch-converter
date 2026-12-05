@@ -1,0 +1,191 @@
+---
+import Base from "../layouts/Base.astro";
+import { author, authorSite, name, repository } from "../lib/site";
+
+const updated = "December 5, 2026";
+const issues = `${repository}/issues`;
+const description = `How ${name} handles your data: files never leave your device, and there are no cookies, analytics or trackers.`;
+---
+
+<Base title="Privacy Policy" description={description} crumb="Privacy Policy">
+  <article class="container policy">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated {updated}</p>
+
+    <section class="glass summary">
+      <h2>TLDR;</h2>
+      <p>
+        {name} converts files on your own device. Your files are never uploaded, and nobody, including us, can see
+        them. There are no accounts, cookies, analytics, ads or trackers. We don’t sell or share personal information.
+      </p>
+    </section>
+
+    <section>
+      <h2>Who runs this site</h2>
+      <p>
+        {name} is run by <a href={authorSite} rel="noopener">{author}</a>, an independent developer, who is the
+        data controller (or Data Fiduciary under India’s DPDP Act) for this site. For any privacy question or request,
+        open an issue at <a href={issues} rel="noopener">{issues.replace("https://", "")}</a> or use the contact
+        details on <a href={authorSite} rel="noopener">preetham.top</a>. The same contact handles grievances under the
+        DPDP Act.
+      </p>
+    </section>
+
+    <section>
+      <h2>Your files</h2>
+      <p>
+        Conversion runs inside your browser using WebAssembly. Files you pick or drop are read from your device,
+        converted in memory and handed back to you as a download. They are never sent to us or to anyone else, and
+        nothing about their contents is recorded.
+      </p>
+    </section>
+
+    <section>
+      <h2>What is stored on your device</h2>
+      <p>The site keeps a few things in your browser so it works better. None of it is sent anywhere.</p>
+      <ul>
+        <li><b>Theme choice</b>: whether you picked light or dark mode (local storage).</li>
+        <li><b>Download pop-up</b>: whether you dismissed or finished the “Download Crunch once” prompt (local storage).</li>
+        <li><b>Converter engines</b>: the converters you use, or choose to download, so they don’t download again (cache storage).</li>
+        <li><b>Site files</b>: pages and scripts kept by a service worker so the site opens offline.</li>
+      </ul>
+      <p>
+        These are strictly necessary for features you use, so no consent banner is needed. You can delete all of them at
+        any time by clearing this site’s data in your browser settings.
+      </p>
+    </section>
+
+    <section>
+      <h2>What our host sees</h2>
+      <p>
+        The site is served by GitHub Pages (GitHub, Inc., United States). Like any web server, GitHub may log technical
+        details such as your IP address, browser type and the pages requested, to keep the service secure and running.
+        We don’t receive or use these logs. GitHub processes them under its own{" "}
+        <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">privacy statement</a>,
+        including its safeguards for transfers outside your country. The legal basis is our legitimate interest in
+        delivering the site securely.
+      </p>
+    </section>
+
+    <section>
+      <h2>What we don’t do</h2>
+      <ul>
+        <li>We don’t use cookies, analytics, advertising or tracking scripts.</li>
+        <li>We don’t load fonts, scripts or images from other companies. Everything comes from this site.</li>
+        <li>We don’t sell or share personal information, as those terms are used in the CCPA and CPRA, so there is nothing to opt out of. Global Privacy Control signals are respected by default.</li>
+        <li>We don’t profile you or make automated decisions about you.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Your rights</h2>
+      <p>Depending on where you live, you have rights over your personal data:</p>
+      <ul>
+        <li><b>EU, EEA and UK (GDPR)</b>: access, correction, erasure, restriction, portability and objection, and the right to complain to your local data protection authority.</li>
+        <li><b>California (CCPA/CPRA)</b>: to know, delete and correct personal information, to opt out of sale or sharing, and not to be treated differently for using these rights.</li>
+        <li><b>India (DPDP Act)</b>: access, correction and erasure, grievance redressal, and nominating someone to act for you. If we don’t resolve a grievance, you can approach the Data Protection Board of India.</li>
+      </ul>
+      <p>
+        Because we don’t hold personal data about you, most requests will concern the host’s logs, which GitHub
+        controls. Contact us anyway and we will help, and reply within 30 days.
+      </p>
+    </section>
+
+    <section>
+      <h2>Links to other sites</h2>
+      <p>
+        Links to CloudConvert, GitHub and preetham.top take you to sites with their own privacy policies. We aren’t
+        responsible for how they handle your data.
+      </p>
+    </section>
+
+    <section>
+      <h2>Children</h2>
+      <p>The site isn’t aimed at children, and we don’t knowingly collect personal data from anyone.</p>
+    </section>
+
+    <section>
+      <h2>Changes</h2>
+      <p>
+        If this policy changes, the new version will be posted here with a new date. The full history is public in the{" "}
+        <a href={repository} rel="noopener">source repository</a>.
+      </p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .policy {
+    max-width: 72ch;
+    padding-top: 48px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--text-heading);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .updated {
+    margin: 6px 0 28px;
+    color: var(--muted);
+    font-size: var(--text-caption);
+  }
+
+  section {
+    margin-top: 28px;
+  }
+
+  .summary {
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .summary h2 {
+    margin-top: 0;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: var(--text-title);
+  }
+
+  p,
+  li {
+    color: var(--muted);
+  }
+
+  p {
+    margin: 0 0 10px;
+  }
+
+  ul {
+    margin: 0 0 10px;
+    padding-inline-start: 20px;
+  }
+
+  li + li {
+    margin-top: 6px;
+  }
+
+  b {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--text) 35%, transparent);
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      text-decoration-color: var(--accent);
+    }
+  }
+</style>

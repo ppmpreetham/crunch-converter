@@ -1,0 +1,108 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import InstallPrompt from "../components/InstallPrompt.astro";
+import Dither from "../components/Dither.astro";
+import switzer from "../assets/fonts/switzer-variable.woff2?url";
+import { base } from "../lib/paths";
+import { author, name, repository, themeDark, themeLight } from "../lib/site";
+
+interface Props {
+  title: string;
+  description: string;
+  crumb?: string | undefined;
+  noindex?: boolean;
+}
+
+const { title, description, crumb, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ""), Astro.site);
+const home = new URL(base, Astro.site);
+const image = new URL(`${base}og.png`, Astro.site);
+const fullTitle = `${title} · ${name}`;
+
+const application = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name,
+  url: home.href,
+  description,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  browserRequirements: "Requires WebAssembly",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  author: { "@type": "Person", name: author },
+  codeRepository: repository,
+  image: image.href,
+};
+
+const breadcrumbs = crumb
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name, item: home.href },
+        { "@type": "ListItem", position: 2, name: crumb, item: canonical.href },
+      ],
+    }
+  : undefined;
+
+const structured = JSON.stringify(breadcrumbs ? [application, breadcrumbs] : application).replaceAll("<", "\\u003c");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <link rel="preload" href={switzer} as="font" type="font/woff2" crossorigin />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") ?? "light dark";
+      } catch {}
+    </script>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content={themeLight} />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content={themeDark} />
+    <meta name="author" content={author} />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Crunch Converter: convert files in your browser, nothing uploaded" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="icon" type="image/png" sizes="192x192" href={`${base}icon-192.png`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <link rel="sitemap" href={`${base}sitemap-index.xml`} />
+    <meta name="apple-mobile-web-app-title" content="Crunch" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <script type="application/ld+json" set:html={structured} />
+  </head>
+  <body>
+    <Dither />
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <InstallPrompt />
+  </body>
+</html>

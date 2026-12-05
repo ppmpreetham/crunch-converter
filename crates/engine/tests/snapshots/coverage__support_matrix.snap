@@ -91,7 +91,7 @@ dng [image]
   native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg
   ffmpeg: 
 eps [image]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 erf [image]
   native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg
@@ -145,10 +145,10 @@ nrw [image]
   native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg
   ffmpeg: 
 odd [image]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 odg [image]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 orf [image]
   native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg
@@ -169,7 +169,7 @@ ppm [image]
   native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png qoi tga tiff webp svg
   ffmpeg: 
 ps [image]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 psd [image]
   native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg
@@ -208,7 +208,7 @@ xcf [image]
   native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg
   ffmpeg: 
 xps [image]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 3g2 [video]
   native: 
@@ -328,7 +328,7 @@ sf2 [audio]
   native: flac wav
   ffmpeg: 
 sfark [audio]
-  native: 
+  native: flac wav
   ffmpeg: 
 voc [audio]
   native: 
@@ -547,40 +547,40 @@ ai [vector]
   native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg
   ffmpeg: 
 cdr [vector]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 cgm [vector]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 emf [vector]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 sk [vector]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 sk1 [vector]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 svg [vector]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svgz
+  native: pdf png svgz
   ffmpeg: 
 svgz [vector]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg
+  native: pdf png svg
   ffmpeg: 
 vsd [vector]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 wmf [vector]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 dwf [cad]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 dwg [cad]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 dxf [cad]
-  native: pdf avif bmp exr ff gif hdr icns ico jpg pcx png ppm qoi tga tiff webp svg svgz
+  native: pdf png svg svgz
   ffmpeg: 
 eot [font]
   native: otf ttf woff woff2

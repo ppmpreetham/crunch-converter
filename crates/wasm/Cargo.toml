@@ -11,13 +11,17 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 crunch-core.workspace = true
 crunch-engine.workspace = true
-serde = { version = "1", features = ["derive"] }
-serde-wasm-bindgen = "0.6"
-strum.workspace = true
 wasm-bindgen = "0.2"
 
 [features]
-gpl = ["crunch-engine/gpl"]
+default = ["document", "sheet", "image", "vector", "archive", "font", "audio"]
+document = ["crunch-engine/document"]
+sheet = ["crunch-engine/sheet"]
+image = ["crunch-engine/image"]
+vector = ["crunch-engine/vector"]
+archive = ["crunch-engine/archive"]
+font = ["crunch-engine/font"]
+audio = ["crunch-engine/audio"]
 
 [lints]
 workspace = true

@@ -24,7 +24,7 @@ crunch-archive = { path = "crates/archive" }
 crunch-audio = { path = "crates/audio" }
 crunch-core = { path = "crates/core" }
 crunch-document = { path = "crates/document" }
-crunch-engine = { path = "crates/engine" }
+crunch-engine = { path = "crates/engine", default-features = false }
 crunch-font = { path = "crates/font" }
 crunch-image = { path = "crates/image" }
 crunch-iwork = { path = "crates/iwork" }

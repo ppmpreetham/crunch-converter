@@ -879,6 +879,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "crunch-manifest"
+version = "0.1.0"
+dependencies = [
+ "crunch-core",
+ "crunch-engine",
+ "serde_json",
+ "strum",
+]
+
+[[package]]
 name = "crunch-pdf"
 version = "0.1.0"
 dependencies = [
@@ -916,7 +926,6 @@ dependencies = [
  "base64",
  "cfb",
  "crunch-core",
- "crunch-image",
  "crunch-testing",
  "dxf",
  "flate2",
@@ -934,9 +943,6 @@ version = "0.1.0"
 dependencies = [
  "crunch-core",
  "crunch-engine",
- "serde",
- "serde-wasm-bindgen",
- "strum",
  "wasm-bindgen",
 ]
 
@@ -3598,17 +3604,6 @@ checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
 dependencies = [
  "serde_core",
  "serde_derive",
-]
-
-[[package]]
-name = "serde-wasm-bindgen"
-version = "0.6.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8302e169f0eddcc139c70f139d19d6467353af16f9fce27e8c30158036a1e16b"
-dependencies = [
- "js-sys",
- "serde",
- "wasm-bindgen",
 ]
 
 [[package]]

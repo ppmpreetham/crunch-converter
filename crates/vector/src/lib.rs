@@ -51,7 +51,7 @@ enum Sink {
     Svg,
     Svgz,
     Pdf,
-    Raster(Format),
+    Png,
 }
 
 fn source(format: Format) -> Option<Source> {
@@ -82,7 +82,8 @@ fn sink(format: Format) -> Option<Sink> {
         Format::Svg => Some(Sink::Svg),
         Format::Svgz => Some(Sink::Svgz),
         Format::Pdf => Some(Sink::Pdf),
-        other => crunch_image::writes(other).then_some(Sink::Raster(other)),
+        Format::Png => Some(Sink::Png),
+        _ => None,
     }
 }
 
@@ -139,6 +140,6 @@ fn write(svg: Vec<u8>, sink: Sink) -> Result<Vec<u8>, BoxError> {
             Ok(encoder.finish()?)
         }
         Sink::Pdf => render::pdf(&svg),
-        Sink::Raster(format) => crunch_image::encode(&render::raster(&svg)?, format),
+        Sink::Png => svg::png(&render::raster(&svg)?),
     }
 }

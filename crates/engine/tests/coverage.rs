@@ -1,10 +1,10 @@
-use crunch_engine::{Engine, engines, targets};
+use crunch_engine::{Route, routes, targets};
 use crunch_testing::{Format, insta};
 use strum::IntoEnumIterator;
 
 fn line(from: Format) -> String {
     let (native, ffmpeg): (Vec<Format>, Vec<Format>) =
-        targets(from).partition(|&to| engines(from, to).next() == Some(Engine::Native));
+        targets(from).partition(|&to| matches!(routes(from, to).next(), Some(Route::Native(_))));
     let names = |formats: &[Format]| {
         formats
             .iter()
@@ -23,8 +23,5 @@ fn line(from: Format) -> String {
 
 #[test]
 fn support_matrix() {
-    let license = if cfg!(feature = "gpl") { "gpl" } else { "mit" };
-    insta::with_settings!({ snapshot_suffix => license }, {
-        insta::assert_snapshot!(Format::iter().map(line).collect::<Vec<_>>().join("\n"));
-    });
+    insta::assert_snapshot!(Format::iter().map(line).collect::<Vec<_>>().join("\n"));
 }

@@ -1,0 +1,16 @@
+[package]
+name = "crunch-manifest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+crunch-core.workspace = true
+crunch-engine = { workspace = true, features = ["default"] }
+serde_json = "1"
+strum.workspace = true
+
+[lints]
+workspace = true

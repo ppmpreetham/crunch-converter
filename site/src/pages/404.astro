@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { formatCount } from "../lib/catalog";
+import { base } from "../lib/paths";
+---
+
+<Base noindex title="Page not found" description="This page doesn’t exist. Head back to convert any file in your browser.">
+  <section class="container missing">
+    <p class="code">Error 404</p>
+    <h1>We tried {formatCount} formats. This page isn’t one of them.</h1>
+    <p class="lead">
+      We even chained three converters together. Still nothing. The link might be old, mistyped, or a figment of the
+      internet’s imagination.
+    </p>
+
+    <div class="attempt glass" aria-label="A failed attempt to convert this link into a page">
+      <span class="chip">URL</span>
+      <Icon name="arrow-right" size={16} />
+      <span class="chip">PAGE</span>
+      <span class="verdict">
+        <Icon name="warning-circle" weight="fill" size={16} />
+        cannot read the input: the link has no page in it
+      </span>
+    </div>
+
+    <a class="button" href={base}>
+      <Icon name="arrow-left" weight="bold" size={16} />
+      Convert something that exists
+    </a>
+    <p class="aside">No files were harmed in the making of this error.</p>
+  </section>
+</Base>
+
+<style>
+  .missing {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding-block: 72px 24px;
+    text-align: center;
+  }
+
+  .code {
+    margin: 0;
+    color: var(--accent-strong);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 18ch;
+    margin: 0;
+    font-size: clamp(var(--text-heading), 1.2rem + 2.4vw, 2.75rem);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .lead {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .attempt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 12px;
+    margin-top: 10px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+  }
+
+  .verdict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--danger);
+    font-size: var(--text-caption);
+  }
+
+  .button {
+    margin-top: 10px;
+  }
+
+  .aside {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-caption);
+  }
+</style>

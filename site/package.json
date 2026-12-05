@@ -1,0 +1,29 @@
+{
+  "name": "crunch-converter-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "manifest": "node scripts/manifest.mjs",
+    "wasm": "node scripts/wasm.mjs",
+    "vendor": "node scripts/vendor.mjs",
+    "predev": "npm run manifest && npm run vendor && npm run sizes",
+    "dev": "astro dev",
+    "prebuild": "npm run manifest && npm run vendor && npm run sizes",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "sizes": "node scripts/sizes.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@ffmpeg/core": "0.12.10",
+    "@ffmpeg/ffmpeg": "0.12.15",
+    "@phosphor-icons/core": "^2.1.1",
+    "astro": "7.4.14",
+    "interestfor": "^1.0.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "5.9.3"
+  }
+}

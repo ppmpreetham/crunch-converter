@@ -1,0 +1,426 @@
+---
+import Icon from "./Icon.astro";
+import { categories } from "../lib/catalog";
+import { iconFor } from "../lib/icons";
+
+interface Props {
+  from?: string | undefined;
+  category?: string | undefined;
+}
+
+const { from, category } = Astro.props;
+const interest = { interestfor: "format-panel" };
+---
+
+<div class="picker" data-picker data-from={from ?? ""} data-category={category ?? ""}>
+  <button class="slot glass" type="button" data-slot="from" popovertarget="format-panel" popovertargetaction="show" {...interest} aria-label="Choose the source format">
+    <span class="face" data-face>
+      <Icon name="file" weight="fill" size={40} />
+      <span class="value" data-value>Any</span>
+    </span>
+    <span class="chevron"><Icon name="caret-down" weight="bold" size={12} /></span>
+  </button>
+  <button class="swap" type="button" data-swap aria-label="Swap source and target formats">
+    <Icon name="arrows-left-right" weight="bold" size={18} />
+  </button>
+  <button class="slot target glass" type="button" data-slot="to" popovertarget="format-panel" popovertargetaction="show" {...interest} aria-label="Choose the target format">
+    <span class="face" data-face>
+      <Icon name="file" weight="fill" size={40} />
+      <span class="value" data-value>Any</span>
+    </span>
+    <span class="chevron"><Icon name="caret-down" weight="bold" size={12} /></span>
+  </button>
+  <p class="route" data-route aria-live="polite"></p>
+
+  <div id="format-panel" class="panel anchored" popover>
+    <label class="search">
+      <Icon name="magnifying-glass" size={18} />
+      <span class="visually-hidden">Search formats</span>
+      <input type="search" placeholder="Search format" autocomplete="off" spellcheck="false" data-search />
+    </label>
+    <div class="columns">
+      <div class="categories" data-categories role="group" aria-label="Format categories"></div>
+      <div class="grid" data-grid></div>
+    </div>
+    <div class="foot">
+      <span class="legend"><i aria-hidden="true"></i>Converted in several steps</span>
+      <button class="any" type="button" data-any>Any format</button>
+    </div>
+    {
+      categories.map((category) => (
+        <template data-category-icon={category}>
+          <Icon name={iconFor(category)} size={18} />
+        </template>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import { mountPicker } from "../scripts/picker";
+
+  document.querySelectorAll<HTMLElement>("[data-picker]").forEach(mountPicker);
+</script>
+
+<style>
+  .picker {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 14px;
+    width: min(380px, 100%);
+    margin-inline: auto;
+  }
+
+  .slot {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    height: 122px;
+    padding: 26px 8px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--muted);
+    box-shadow: var(--shadow);
+    transition: border-color 160ms var(--ease), transform 160ms var(--ease);
+  }
+
+  .slot[data-open] {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .slot.target {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border-strong));
+    box-shadow: var(--shadow);
+  }
+
+  .value {
+    color: var(--text);
+    font-size: var(--text-body);
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .chevron {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    color: var(--faint);
+  }
+
+  .face {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+  }
+
+  .swap {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--muted);
+    transition-property: color, background-color, border-color, scale;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease);
+  }
+
+  .swap :global(.icon) {
+    rotate: var(--turn, 0deg);
+    transition: rotate 400ms var(--ease);
+  }
+
+  .picker:has([interestfor]:is(:interest-source, .interest-source)) [interestfor] {
+    --interest-delay-start: 0s;
+  }
+
+  .swap:active {
+    scale: 0.96;
+  }
+
+  .route {
+    grid-column: 1 / -1;
+    min-height: 20px;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-caption);
+    text-align: center;
+  }
+
+  .panel {
+    width: min(560px, calc(100vw - 24px));
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    background: var(--surface-raised);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    flex-direction: column;
+    max-height: calc(100% - 16px);
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 var(--panel-from, -8px);
+    transform-origin: var(--panel-origin, top center);
+    transition-property: opacity, scale, translate, display, overlay;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease);
+    transition-behavior: allow-discrete;
+  }
+
+  .panel:popover-open {
+    display: flex;
+  }
+
+  .search,
+  .foot {
+    flex: none;
+  }
+
+  .panel[data-shown]:popover-open {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    transition-duration: 250ms;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border);
+    color: var(--faint);
+  }
+
+  .search input {
+    flex: 1;
+    height: 56px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: var(--text-body);
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 196px 1fr;
+    flex: 0 1 360px;
+    min-height: 0;
+  }
+
+  .categories,
+  .grid {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+    scrollbar-gutter: stable;
+  }
+
+  .categories {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+    padding: 12px 8px 12px 12px;
+    border-right: 1px solid var(--border);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    gap: 10px;
+    padding: 16px 12px 16px 18px;
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 0 10px 0 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: var(--text-caption);
+  }
+
+  .legend i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0.15), transparent);
+  }
+
+  .any {
+    height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-size: var(--text-caption);
+  }
+
+  .categories :global(.picker-category) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 42px;
+    padding: 0 12px 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    font-weight: 500;
+  }
+
+  .categories :global(.picker-category[aria-pressed="true"]) {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  .categories :global(.picker-category .icon) {
+    color: var(--faint);
+    transition-property: color;
+    transition-duration: 140ms;
+    transition-timing-function: var(--ease);
+  }
+
+  .categories :global(.picker-category[aria-pressed="true"] .icon) {
+    color: var(--accent-strong);
+  }
+
+  .categories :global(.picker-category .count) {
+    margin-inline-start: auto;
+    color: var(--muted);
+    font-size: var(--text-micro);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .categories {
+    --glide-radius: 10px;
+  }
+
+  .grid {
+    --glide-radius: 10px;
+  }
+
+  .grid :global(.picker-chip) {
+    background: transparent;
+    position: relative;
+    height: 42px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .grid :global(.picker-chip[aria-pressed="true"]) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .grid :global(.picker-chip.via::after) {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0.15), transparent);
+  }
+
+  .grid :global(.picker-empty) {
+    grid-column: 1 / -1;
+    padding: 24px 8px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (hover: hover) {
+    .slot:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .categories :global(.picker-category:hover) {
+      color: var(--text);
+    }
+
+    .swap:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .any:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .panel {
+      width: auto;
+    }
+
+    @supports (position-area: block-end) {
+      .panel.anchored {
+        position-area: block-end span-all;
+        inset-inline: 12px;
+        margin-inline: 0;
+      }
+    }
+
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+      flex-basis: 420px;
+    }
+
+    .categories {
+      display: flex;
+      gap: 6px;
+      padding: 8px 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+      scrollbar-gutter: auto;
+    }
+
+    .categories :global(.picker-category) {
+      flex: none;
+      height: 40px;
+      padding: 0 12px;
+    }
+
+    .categories :global(.picker-category .count) {
+      display: none;
+    }
+
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 12px;
+    }
+  }
+</style>

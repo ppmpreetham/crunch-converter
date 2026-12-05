@@ -12,8 +12,5 @@ flate2.workspace = true
 hound = "3"
 symphonia = { version = "0.6", default-features = false, features = ["aac", "adpcm", "alac", "flac", "mp3", "pcm", "vorbis", "caf", "isomp4", "mkv", "ogg", "aiff", "wav"] }
 
-[features]
-gpl = []
-
 [lints]
 workspace = true

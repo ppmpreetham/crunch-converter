@@ -1,5 +1,3 @@
-#![cfg(feature = "gpl")]
-
 mod support;
 
 use std::io::Write;

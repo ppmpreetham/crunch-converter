@@ -2,29 +2,31 @@ mod domain;
 mod media;
 
 use crunch_core::{ConvertError, Format};
-use strum::{IntoEnumIterator, IntoStaticStr};
+use strum::IntoEnumIterator;
 
+pub use domain::Domain;
 pub use media::ffmpeg_arguments;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, IntoStaticStr)]
-#[strum(serialize_all = "lowercase")]
-pub enum Engine {
-    Native,
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Route {
+    Native(Domain),
     Ffmpeg,
 }
 
-pub fn engines(from: Format, to: Format) -> impl Iterator<Item = Engine> {
+pub fn routes(from: Format, to: Format) -> impl Iterator<Item = Route> {
     let distinct = from != to;
     [
-        (distinct && domain::find(from, to).is_some()).then_some(Engine::Native),
-        (distinct && media::handles(from, to)).then_some(Engine::Ffmpeg),
+        domain::find(from, to)
+            .filter(|_| distinct)
+            .map(Route::Native),
+        (distinct && media::handles(from, to)).then_some(Route::Ffmpeg),
     ]
     .into_iter()
     .flatten()
 }
 
 pub fn targets(from: Format) -> impl Iterator<Item = Format> {
-    Format::iter().filter(move |&to| engines(from, to).next().is_some())
+    Format::iter().filter(move |&to| routes(from, to).next().is_some())
 }
 
 pub fn convert(input: &[u8], from: Format, to: Format) -> Result<Vec<u8>, ConvertError> {

@@ -1,0 +1,332 @@
+---
+import Icon from "./Icon.astro";
+import { formatCount } from "../lib/catalog";
+import { cloudConvertFormats } from "../lib/site";
+
+type Value = string | boolean;
+
+interface Row {
+  label: string;
+  ours: Value;
+  theirs: Value;
+}
+
+interface Group {
+  heading: string;
+  rows: Row[];
+}
+
+
+const groups: Group[] = [
+  {
+    heading: "Usage",
+    rows: [
+      { label: "Conversions", ours: "Unlimited", theirs: "10 a day" },
+      { label: "Cost", ours: "Free", theirs: "Free" },
+      { label: "Limits reset", ours: "Nothing to reset", theirs: "Daily" },
+    ],
+  },
+  {
+    heading: "Privacy and speed",
+    rows: [
+      { label: "Files uploaded", ours: "Never", theirs: "To their servers" },
+      { label: "Processing priority", ours: "Your own computer", theirs: "Low" },
+      { label: "Max file size", ours: "Whatever your device can hold", theirs: "1 GB" },
+      { label: "Max processing time", ours: "No limit", theirs: "5 minutes" },
+      { label: "Concurrent tasks", ours: "As many tabs as you like", theirs: "5" },
+    ],
+  },
+  {
+    heading: "Features",
+    rows: [
+      { label: "Formats", ours: `${formatCount}`, theirs: `${cloudConvertFormats}` },
+      { label: "Multi-step conversions", ours: "Automatic, like DOCX to PDF to PNG", theirs: false },
+      { label: "Keeps document page layout", ours: false, theirs: true },
+      { label: "Bandwidth included", ours: "Only the engine a file needs", theirs: true },
+    ],
+  },
+];
+---
+
+<section class="container compare" id="compare">
+  <h2>How we compare</h2>
+  <p class="lead">
+    See it for yourself.
+  </p>
+
+  <div class="frame glass">
+    <table>
+      <caption class="visually-hidden">Crunch compared with the CloudConvert Free plan</caption>
+      <colgroup>
+        <col class="label-column" />
+        <col class="ours" />
+        <col />
+      </colgroup>
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col" class="plan ours">
+            <span class="name">CrunchConvert</span>
+            <span class="pitch">Runs in your browser, no limits and no uploads.</span>
+            <a class="button" href="#convert"><span class="long">Convert a file</span><span class="short">Convert</span></a>
+          </th>
+          <th scope="col" class="plan">
+            <span class="name">CloudConvert Free</span>
+            <span class="pitch">For personal use, testing and hobby projects.</span>
+            <a class="button quiet" href="https://cloudconvert.com/pricing" rel="noopener noreferrer"><span class="long">See their plans</span><span class="short">Plans</span></a>
+          </th>
+        </tr>
+      </thead>
+      {
+        groups.map((group) => (
+          <tbody>
+            <tr class="group">
+              <th scope="colgroup" colspan="3">
+                {group.heading}
+              </th>
+            </tr>
+            {group.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                {[row.ours, row.theirs].map((value, index) => (
+                  <td class={index === 0 ? "ours" : undefined}>
+                    {typeof value === "string" ? (
+                      value
+                    ) : value ? (
+                      <span class="mark yes">
+                        <Icon name="check-circle" weight="fill" size={22} />
+                        <span class="visually-hidden">Yes</span>
+                      </span>
+                    ) : (
+                      <span class="mark no">
+                        <Icon name="minus" weight="bold" size={18} />
+                        <span class="visually-hidden">No</span>
+                      </span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        ))
+      }
+    </table>
+  </div>
+  <p class="note">
+    CloudConvert figures are the Free plan as listed on its pricing page. Their paid plans raise those limits. Formats count every file extension, the way CloudConvert lists them.
+  </p>
+</section>
+
+<style>
+  .compare {
+    padding-top: var(--section-space);
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: clamp(var(--text-heading), 1.4rem + 1.6vw, 2.5rem);
+    letter-spacing: var(--tracking-display);
+    text-align: center;
+  }
+
+  .lead {
+    max-width: 62ch;
+    margin: 0 auto 32px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .frame {
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+  }
+
+  table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: var(--text-ui);
+  }
+
+  .label-column {
+    width: 38%;
+  }
+
+  col.ours {
+    background: var(--surface-tint);
+  }
+
+  th,
+  td {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    font-weight: 400;
+  }
+
+  th[scope="row"] {
+    text-align: start;
+    color: var(--text);
+  }
+
+  td {
+    color: var(--muted);
+  }
+
+  td.ours {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  tbody:last-child tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  .plan {
+    vertical-align: top;
+    padding: 28px 24px 24px;
+    text-align: start;
+  }
+
+  .plan > span {
+    display: block;
+  }
+
+  .name {
+    font-size: var(--text-title);
+    font-weight: 700;
+  }
+
+  .pitch {
+    min-height: 2.6em;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: var(--text-caption);
+    line-height: var(--leading-snug);
+  }
+
+  .plan .button {
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .group th {
+    padding-top: 28px;
+    text-align: start;
+    color: var(--text);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .mark {
+    display: inline-grid;
+    vertical-align: middle;
+  }
+
+  .yes {
+    color: var(--text);
+  }
+
+  .no {
+    color: var(--faint);
+  }
+
+  .note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: var(--text-caption);
+  }
+
+  .short {
+    display: none;
+  }
+
+  tbody td,
+  tbody th[scope="row"] {
+    transition-property: background-color, color;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease);
+  }
+
+  @media (hover: hover) {
+    tbody td:hover,
+    tbody th[scope="row"]:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    tbody td:hover .mark {
+      color: var(--accent-text);
+    }
+
+    tbody td:hover::selection,
+    tbody td:hover ::selection,
+    tbody th[scope="row"]:hover::selection {
+      background: var(--accent-text);
+      color: var(--accent);
+    }
+  }
+
+  @media (max-width: 640px) {
+    table {
+      min-width: 0;
+      font-size: var(--text-caption);
+    }
+
+    .label-column {
+      width: 30%;
+    }
+
+    th,
+    td {
+      padding: 12px 10px;
+      overflow-wrap: break-word;
+    }
+
+    .plan {
+      padding: 16px 10px 14px;
+    }
+
+    .name {
+      min-height: calc(2em * 1.2);
+      font-size: var(--text-ui);
+      line-height: var(--leading-heading);
+    }
+
+    .plan > .pitch,
+    .long {
+      display: none;
+    }
+
+    .short {
+      display: inline;
+    }
+
+    .plan .button {
+      height: 36px;
+      margin-top: 12px;
+      padding: 0 8px;
+      font-size: var(--text-caption);
+    }
+
+    .group th {
+      padding-top: 20px;
+    }
+  }
+  @media (max-width: 360px) {
+    th,
+    td,
+    .plan {
+      padding-inline: 8px;
+    }
+
+    .name {
+      font-size: var(--text-caption);
+    }
+  }
+</style>

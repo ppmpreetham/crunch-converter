@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+public/wasm/
+public/vendor/
+src/data/manifest.json
+src/data/engines.json
+src/data/offline.json

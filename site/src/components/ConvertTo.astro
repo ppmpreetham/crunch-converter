@@ -1,0 +1,91 @@
+---
+import { label } from "../lib/catalog";
+import { converterLink } from "../lib/pages";
+import { plans, via } from "../lib/planner";
+
+interface Props {
+  from: string;
+}
+
+const { from } = Astro.props;
+const targets = [...plans(from).entries()]
+  .map(([to, plan]) => ({ to, steps: via(plan) }))
+  .sort((a, b) => a.steps.length - b.steps.length || a.to.localeCompare(b.to));
+const direct = targets.filter((target) => target.steps.length === 0).length;
+---
+
+<section class="container convert-to" id="targets">
+  <h2>Convert {label(from)} to</h2>
+  <p>
+    {label(from)} converts to {targets.length} formats: {direct} directly and {targets.length - direct} by chaining
+    converters. Pick one to set it as the target.
+  </p>
+  <ul class="chips">
+    {
+      targets.map((target) => (
+        <li>
+          <a class:list={["chip", { via: target.steps.length > 0 }]} href={`${converterLink(from)}?to=${encodeURIComponent(target.to)}#convert`} title={target.steps.length > 0 ? `Through ${target.steps.map(label).join(" → ")}` : undefined}>
+            {label(from)} to {label(target.to)}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  import { mountGlide } from "../scripts/glide";
+
+  document.querySelectorAll<HTMLElement>("#targets .chips").forEach((list) => mountGlide(list, ".chip", "ring"));
+</script>
+
+<style>
+  .convert-to {
+    padding-top: var(--section-space);
+  }
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: var(--text-heading);
+    letter-spacing: var(--tracking-display);
+  }
+
+  p {
+    max-width: 62ch;
+    margin: 0 0 20px;
+    color: var(--muted);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chip {
+    padding-inline: 12px;
+  }
+
+  .chip.via::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-inline-end: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  @media (hover: hover) {
+    .chips .chip:hover {
+      border-color: var(--border);
+    }
+  }
+
+  .chip.via {
+    display: inline-flex;
+    align-items: center;
+  }
+</style>

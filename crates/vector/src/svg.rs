@@ -3,7 +3,9 @@ use std::fmt::{self, Display, Formatter, Write};
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use crunch_core::{BoxError, Format};
-use image::{DynamicImage, RgbImage};
+use std::io::Cursor;
+
+use image::{DynamicImage, ImageFormat, RgbImage};
 
 use crate::bytes::{array, u16_le, u32_le, usize_le};
 use crate::config::{MAX_ELEMENTS, TEXT_ADVANCE};
@@ -439,7 +441,11 @@ pub fn picture(bytes: &[u8], format: Format) -> Result<Picture, BoxError> {
     let png = if format == Format::Png && bytes.starts_with(PNG_SIGNATURE) {
         bytes.to_vec()
     } else {
-        crunch_image::convert(bytes, format, Format::Png)?
+        png(&image::load_from_memory_with_format(
+            bytes,
+            ImageFormat::from_extension(format.extension())
+                .ok_or("the embedded image format is unknown")?,
+        )?)?
     };
     let width = u32::from_be_bytes(array(&png, 16)?);
     let height = u32::from_be_bytes(array(&png, 20)?);
@@ -447,6 +453,12 @@ pub fn picture(bytes: &[u8], format: Format) -> Result<Picture, BoxError> {
         href: format!("data:image/png;base64,{}", STANDARD.encode(&png)),
         size: Point::new(f64::from(width), f64::from(height)),
     })
+}
+
+pub fn png(image: &DynamicImage) -> Result<Vec<u8>, BoxError> {
+    let mut output = Cursor::new(Vec::new());
+    image.write_to(&mut output, ImageFormat::Png)?;
+    Ok(output.into_inner())
 }
 
 pub fn image_format(name: &str) -> Option<Format> {
@@ -467,10 +479,7 @@ pub fn image_format(name: &str) -> Option<Format> {
 pub fn rgb_picture(width: u32, height: u32, pixels: Vec<u8>) -> Result<Picture, BoxError> {
     let image = RgbImage::from_raw(width, height, pixels)
         .ok_or("the pixel data does not match the image size")?;
-    picture(
-        &crunch_image::encode(&DynamicImage::ImageRgb8(image), Format::Png)?,
-        Format::Png,
-    )
+    picture(&png(&DynamicImage::ImageRgb8(image))?, Format::Png)
 }
 
 pub fn dib_picture(dib: &[u8]) -> Result<Picture, BoxError> {

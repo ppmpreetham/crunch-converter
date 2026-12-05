@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Converters from "../components/Converters.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Compare from "../components/Compare.astro";
+import ConvertTo from "../components/ConvertTo.astro";
+import { converterLink, pages, type Page } from "../lib/pages";
+
+export function getStaticPaths() {
+  return pages().map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+interface Props {
+  page: Page;
+}
+
+const { page } = Astro.props;
+---
+
+<Base title={`${page.heading}: free, no upload`} description={page.lead} crumb={page.heading}>
+  <Hero heading={page.heading} lead={page.lead} from={page.from} category={page.category} />
+  {page.from && <ConvertTo from={page.from} />}
+  <Converters heading={page.chipsHeading} lead={page.chipsLead} groups={page.groups} link={converterLink} />
+  <Compare />
+  <HowItWorks />
+</Base>

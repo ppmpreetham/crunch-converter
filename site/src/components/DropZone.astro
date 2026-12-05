@@ -1,0 +1,380 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<section class="dropzone glass" data-dropzone aria-label="Convert files">
+  <label class="empty" data-empty>
+    <span class="cloud"><Icon name="cloud-arrow-up" weight="fill" size={56} /></span>
+    <strong>Select your file to convert</strong>
+    <span class="hint">or drop your file here</span>
+    <span class="button pick">
+      <Icon name="file-plus" weight="bold" size={18} />
+      Select File
+    </span>
+    <input class="visually-hidden" type="file" multiple data-input />
+  </label>
+
+  <div class="queue" data-queue hidden>
+    <div class="toolbar">
+      <p data-summary></p>
+      <label class="button quiet small">
+        Add more
+        <input class="visually-hidden" type="file" multiple data-input />
+      </label>
+      <button class="button small" type="button" data-convert-all>Convert all</button>
+    </div>
+    <ul data-rows></ul>
+  </div>
+
+  <template data-row>
+    <li class="row">
+      <span class="badge" data-badge></span>
+      <div class="meta">
+        <span class="name" data-name></span>
+        <span class="size" data-size></span>
+      </div>
+      <span class="arrow"><Icon name="arrow-right" size={18} /></span>
+      <label class="target">
+        <span class="visually-hidden">Convert to</span>
+        <select data-target></select>
+      </label>
+      <button class="button small" type="button" data-convert>Convert</button>
+      <button class="remove" type="button" aria-label="Remove file" data-remove>
+        <Icon name="x" weight="bold" size={16} />
+      </button>
+      <div class="engines" data-engines></div>
+      <output class="status" data-status></output>
+    </li>
+  </template>
+  <template data-download-icon><Icon name="download-simple" weight="bold" size={16} /></template>
+</section>
+
+<script>
+  import { mountQueue } from "../scripts/queue";
+
+  document.querySelectorAll<HTMLElement>("[data-dropzone]").forEach(mountQueue);
+</script>
+
+<style>
+  .dropzone {
+    position: relative;
+    width: min(760px, 100%);
+    margin-inline: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+  }
+
+  .dropzone:global(.over) {
+    border-color: var(--accent);
+    box-shadow: var(--shadow), 0 0 0 6px var(--accent-soft);
+  }
+
+  .empty {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 52px 24px 56px;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .cloud {
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  strong {
+    font-size: var(--text-subhead);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .hint {
+    color: var(--muted);
+  }
+
+  .pick {
+    margin-top: 18px;
+    height: 48px;
+    padding: 0 26px 0 24px;
+    font-size: var(--text-body);
+  }
+
+  .empty:focus-within .pick {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 3px;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .toolbar p {
+    margin: 0 auto 0 0;
+    color: var(--muted);
+    font-size: var(--text-ui);
+  }
+
+  .small {
+    height: 34px;
+    padding: 0 14px;
+    font-size: var(--text-ui);
+  }
+
+  ul {
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
+    grid-template-areas: "badge meta arrow target convert remove" "engines engines engines engines engines engines" "status status status status status status";
+    align-items: center;
+    gap: 6px 12px;
+    padding: 12px 10px;
+    border-radius: 12px;
+  }
+
+  .row + .row {
+    border-top: 1px solid var(--border);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  .badge {
+    grid-area: badge;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: var(--surface-hover);
+    color: var(--muted);
+    font-size: var(--text-micro);
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .meta {
+    grid-area: meta;
+    display: grid;
+    min-width: 0;
+  }
+
+  .name {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .size {
+    color: var(--muted);
+    font-size: var(--text-caption);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .arrow {
+    grid-area: arrow;
+    color: var(--faint);
+  }
+
+  .target {
+    grid-area: target;
+  }
+
+  select {
+    height: 34px;
+    min-width: 132px;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface-raised);
+    font-size: var(--text-caption);
+    font-weight: 600;
+  }
+
+  [data-convert] {
+    grid-area: convert;
+  }
+
+  .remove {
+    grid-area: remove;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--faint);
+  }
+
+  @media (hover: hover) {
+    .remove:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+  }
+
+  .engines {
+    grid-area: engines;
+    display: grid;
+    gap: 6px;
+  }
+
+  .engines:empty,
+  .status:empty {
+    display: none;
+  }
+
+  .engines :global(.engine) {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: var(--text-caption);
+  }
+
+  .engines :global(.engine progress) {
+    --progress-bar-radius: 1e5px;
+    --progress-bar-indeterminate-size: 30%;
+    --progress-bar-indeterminate-animation-duration: 1.5s;
+    appearance: none;
+    border: 0 solid;
+    overflow: clip;
+    container-type: inline-size;
+    inline-size: 100%;
+    block-size: 6px;
+    border-radius: var(--progress-bar-radius);
+    background: var(--surface-hover);
+
+    @media (prefers-reduced-motion: reduce) {
+      --progress-bar-indeterminate-animation-duration: 10s;
+    }
+  }
+
+  .engines :global(.engine progress:indeterminate) {
+    --progress-bar-animation: progress-bar-indeterminate var(--progress-bar-indeterminate-animation-duration) infinite linear;
+  }
+
+  .engines :global(.engine progress::-webkit-progress-bar) {
+    background: transparent;
+  }
+
+  .engines :global(.engine progress::-webkit-progress-value) {
+    background: var(--accent-strong);
+    border-radius: var(--progress-bar-radius);
+    transition: inline-size 0.3s;
+    animation: var(--progress-bar-animation, revert-rule);
+  }
+
+  .engines :global(.engine progress::-moz-progress-bar) {
+    background: var(--accent-strong);
+    border-radius: var(--progress-bar-radius);
+    transition: inline-size 0.3s;
+    animation: var(--progress-bar-animation, revert-rule);
+  }
+
+  @keyframes progress-bar-indeterminate {
+    from,
+    to {
+      inline-size: var(--progress-bar-indeterminate-size);
+      margin-right: auto;
+    }
+
+    from {
+      translate: -100%;
+    }
+
+    to {
+      translate: 100cqi;
+    }
+  }
+
+  .engines :global(.engine.ready) {
+    color: var(--success);
+  }
+
+  .engines :global(.engine .cascade) {
+    color: var(--accent-strong);
+  }
+
+  .engines :global(.engine.ready .cascade) {
+    visibility: hidden;
+  }
+
+  .status :global(.working) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .status :global(.cascade) {
+    color: var(--accent-strong);
+  }
+
+  .engines :global(.engine b) {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+
+  .status {
+    grid-area: status;
+    color: var(--muted);
+    font-size: var(--text-caption);
+  }
+
+  .status:global(.error) {
+    color: var(--danger);
+  }
+
+  .status :global(a) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--success) 15%, transparent);
+    color: var(--success);
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .empty {
+      padding: 36px 20px 40px;
+    }
+
+    strong {
+      font-size: var(--text-title);
+    }
+
+    select {
+      height: 40px;
+      font-size: var(--text-body);
+    }
+
+    .row {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "badge meta remove" "target target convert" "engines engines engines" "status status status";
+    }
+
+    .arrow {
+      display: none;
+    }
+
+    select {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+import { logo } from "../lib/phosphor";
+
+interface Props {
+  size?: number;
+}
+
+const { size = 30 } = Astro.props;
+const svg = logo().replace("<svg ", `<svg class="logo" width="${size}" height="${size}" aria-hidden="true" focusable="false" `);
+---
+
+<Fragment set:html={svg} />

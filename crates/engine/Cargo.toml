@@ -6,21 +6,28 @@ license.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-crunch-archive.workspace = true
-crunch-audio.workspace = true
+crunch-archive = { workspace = true, optional = true }
+crunch-audio = { workspace = true, optional = true }
 crunch-core.workspace = true
-crunch-document.workspace = true
-crunch-font.workspace = true
-crunch-image.workspace = true
-crunch-sheet.workspace = true
-crunch-vector.workspace = true
+crunch-document = { workspace = true, optional = true }
+crunch-font = { workspace = true, optional = true }
+crunch-image = { workspace = true, optional = true }
+crunch-sheet = { workspace = true, optional = true }
+crunch-vector = { workspace = true, optional = true }
 strum.workspace = true
 
 [dev-dependencies]
 crunch-testing.workspace = true
 
 [features]
-gpl = ["crunch-audio/gpl"]
+default = ["document", "sheet", "image", "vector", "archive", "font", "audio"]
+document = ["dep:crunch-document"]
+sheet = ["dep:crunch-sheet"]
+image = ["dep:crunch-image"]
+vector = ["dep:crunch-vector"]
+archive = ["dep:crunch-archive"]
+font = ["dep:crunch-font"]
+audio = ["dep:crunch-audio"]
 
 [lints]
 workspace = true

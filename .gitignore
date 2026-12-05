@@ -28,10 +28,6 @@ rustc-ice-*.txt
 
 /target
 
-# web build outputs
-web/node_modules/
-web/vendor/
-web/pkg/
 
 # insta pending snapshots
 *.snap.new

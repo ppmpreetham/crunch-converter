@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Converters from "../components/Converters.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Compare from "../components/Compare.astro";
+import { categories, formatCount } from "../lib/catalog";
+import { converterLink, readableIn } from "../lib/pages";
+
+const groups = categories
+  .map((category) => ({ category, formats: readableIn(category) }))
+  .filter((group) => group.formats.length > 0);
+const lead = `Convert documents, images, audio, video, spreadsheets, ebooks, archives, vectors and fonts. ${formatCount} formats, right in your computer.`;
+---
+
+<Base title="Free file converter, no uploads" description={lead}>
+  <Hero heading="File Converter" lead={lead} />
+  <Converters heading="All Converters" lead={`Yeah, that’s around ${formatCount} formats`} groups={groups} link={converterLink} />
+  <Compare />
+  <HowItWorks />
+</Base>

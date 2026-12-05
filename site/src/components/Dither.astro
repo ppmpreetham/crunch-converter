@@ -1,0 +1,26 @@
+<canvas class="dither" data-dither aria-hidden="true"></canvas>
+
+<script>
+  import { mountDither } from "../scripts/dither";
+
+  document.querySelectorAll<HTMLCanvasElement>("[data-dither]").forEach(mountDither);
+</script>
+
+<style>
+  .dither {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    color: var(--dither);
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+
+  @media (max-width: 860px) {
+    .dither {
+      opacity: 0.6;
+    }
+  }
+</style>

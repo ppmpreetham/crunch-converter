@@ -1,0 +1,100 @@
+---
+import FormatPicker from "./FormatPicker.astro";
+import DropZone from "./DropZone.astro";
+import Icon from "./Icon.astro";
+
+const facts = ["Runs in your browser", "No sign-up", "Transitive Converters"];
+
+interface Props {
+  heading: string;
+  lead: string;
+  from?: string | undefined;
+  category?: string | undefined;
+}
+
+const { heading, lead, from, category } = Astro.props;
+---
+
+<section class="hero">
+  <div class="container grid">
+    <div class="copy">
+      <h1>{heading}</h1>
+      <p>{lead}</p>
+      <ul class="facts">
+        {facts.map((fact) => <li><Icon name="check-circle" weight="fill" size={18} />{fact}</li>)}
+      </ul>
+    </div>
+    <FormatPicker from={from} category={category} />
+  </div>
+</section>
+<div class="container drop" id="convert">
+  <DropZone />
+</div>
+
+<style>
+  .hero {
+    position: relative;
+    padding: 72px 0 132px;
+  }
+
+  .grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: center;
+    gap: 48px;
+  }
+
+  h1 {
+    margin: 0 0 18px;
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    font-weight: 700;
+  }
+
+  .copy p {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--muted);
+    font-size: var(--text-title);
+  }
+
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: var(--text-caption);
+  }
+
+  .facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .facts :global(.icon) {
+    color: var(--text);
+  }
+
+  .drop {
+    position: relative;
+    scroll-margin-top: 88px;
+    margin-top: -88px;
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .hero {
+      padding-top: 32px;
+    }
+  }
+</style>
