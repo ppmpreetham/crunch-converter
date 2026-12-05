@@ -204,6 +204,7 @@ p {
   background: var(--accent);
   color: var(--accent-text);
   font-weight: 600;
+  white-space: nowrap;
   transition-property: background-color, scale;
   transition-duration: 160ms;
   transition-timing-function: var(--ease);
