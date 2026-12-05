@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import { format, label, title } from "../lib/catalog";
 import { pairs } from "../lib/pairs";
 import { base } from "../lib/paths";
@@ -10,9 +11,12 @@ const groups = [...new Set(pairs.map((pair) => format(pair.from)?.category ?? "o
 ---
 
 <section class="container popular" id="popular">
-  <h2>Popular conversions</h2>
-  <p>The conversions people look for most, each with its own page.</p>
-  <div class="groups">
+  <details>
+    <summary>
+      <h2>Popular conversions</h2>
+      <Icon name="caret-down" weight="bold" size={20} />
+    </summary>
+    <div class="groups">
     {
       groups.map((group) => (
         <div class="group">
@@ -29,7 +33,8 @@ const groups = [...new Set(pairs.map((pair) => format(pair.from)?.category ?? "o
         </div>
       ))
     }
-  </div>
+    </div>
+  </details>
 </section>
 
 <script>
@@ -43,15 +48,37 @@ const groups = [...new Set(pairs.map((pair) => format(pair.from)?.category ?? "o
     padding-top: var(--section-space);
   }
 
-  h2 {
-    margin: 0 0 6px;
-    font-size: var(--text-heading);
-    letter-spacing: var(--tracking-display);
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    min-height: 44px;
+    cursor: pointer;
+    list-style: none;
   }
 
-  .popular > p {
-    margin: 0 0 22px;
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary :global(.icon) {
     color: var(--muted);
+    transition: rotate 200ms var(--ease);
+  }
+
+  details[open] summary :global(.icon) {
+    rotate: 180deg;
+  }
+
+  details[open] .groups {
+    margin-top: 20px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--text-heading);
+    letter-spacing: var(--tracking-display);
   }
 
   .groups {
